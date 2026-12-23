@@ -1,0 +1,59 @@
+# Terraform: downloaded providers/modules, local state and crash files.
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Terraform variable values and local overrides may contain secrets.
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Saved plans can contain sensitive data. Use these extensions for plan files.
+*.tfplan
+*.tfplan.*
+
+# Keep .tf source and .terraform.lock.hcl tracked.
+# Review deliberately sanitised variable examples before adding them.
+
+# Local secrets and credentials.
+.env
+.env.*
+!.env.example
+!.env.*.example
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# macOS and local editor files.
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Python and Node local dependencies, caches and build outputs.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+node_modules/
+.next/
+dist/
+build/
+coverage/
+*.log
