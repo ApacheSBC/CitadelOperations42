@@ -1,6 +1,7 @@
 # Citadel Operations — logical data model
 
-Prepared 24 December 2026 for homework AFTER Session 2 and BEFORE Session 3.
+Revision S3-01, 24 December 2026. Original homework model preserved. Change history: link the Architecture v2 data entity supplement and apply a neutral diagram palette.
+See [v2 data entity catalogue](architecture/v2/data-entity-catalogue.md) for deployment, queue and customer-local AI vector entities.
 Status: founder-approved logical design on 24 December 2026, following Architect
 modelling and Security Engineer ownership/sensitivity checks; detailed physical
 implementation and actual tests remain separate. This is not SQL, a migration, a
@@ -52,6 +53,7 @@ access rather than falling back to another customer's database.
 ## A — shared identity and customer membership
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%
 erDiagram
   ORGANISATION {
     uuid organisation_id PK "S; immutable customer identity"
@@ -99,6 +101,7 @@ A membership can have explicit Analyst and/or Customer Administrator role assign
 ## B — shared routing and platform grants
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%
 erDiagram
   ORGANISATION {
     uuid organisation_id PK "S; immutable customer identity"
@@ -134,6 +137,7 @@ A pending organisation need not yet have an active route; at most one current va
 ## C — customer sources and observations
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%
 erDiagram
   ORGANISATION {
     uuid organisation_id PK "S; immutable customer identity"
@@ -182,6 +186,7 @@ For file evidence, SOURCE_REVISION points to bytes in that customer’s separate
 ## D — customer findings and source provenance
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%
 erDiagram
   ORGANISATION {
     uuid organisation_id PK "S; immutable customer identity"
@@ -242,6 +247,7 @@ A finding revision always cites an available own-customer source revision; an ob
 ## E — customer report revisions and evidence
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%
 erDiagram
   ORGANISATION {
     uuid organisation_id PK "S; immutable customer identity"
@@ -296,6 +302,7 @@ REPORT_EVIDENCE resolves the many-to-many link between exact report and finding 
 ## F — customer partner grants and restricted events
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%
 erDiagram
   ORGANISATION {
     uuid organisation_id PK "S; immutable customer identity"

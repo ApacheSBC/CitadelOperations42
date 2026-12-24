@@ -1,6 +1,7 @@
 # Citadel Operations — core-feature user flows
 
-Fictional company for training purposes. Revision S2-02, 24 December 2026.
+Fictional company for training purposes. Revision S3-01, 24 December 2026.
+Change history: neutral diagram palette, with existing flows preserved; all human users require MFA.
 Status: approved planning baseline — core and LP-01–15 permissions; not implemented. Source: 01-product.md,
 Requirements v2 and the Architect/Security Engineer responses. These are design
 flows, not implemented screens. Every protected operation also requires trusted
@@ -9,6 +10,7 @@ customer and action checks; the diagram is not itself access control.
 ## Customer flow — approved evidence-to-report workflow
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%
 flowchart TD
   C0["Open customer application"] --> C1["Sign in"]
   C1 --> C2{"Credentials valid?"}
@@ -52,6 +54,7 @@ shows permitted operational support; a staff content-analysis role would require
 an explicit product/permission decision rather than being invented for the lesson.
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%
 flowchart TD
   A0["Open separate admin portal"] --> A1["Authenticate with required strength"]
   A1 --> A2{"Permitted admin operation?"}
@@ -82,6 +85,7 @@ Session 3 STRIDE exercise. External provider/partner choices remain explicit gat
 ### H1 — Website, sign-in, invitation, recovery and logout
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%
 flowchart TD
   L0["Open public website"] --> L1{"Protected access requested?"}
   L1 -->|"No"| L2["Show approved public information only"]
@@ -104,6 +108,7 @@ flowchart TD
 ### H2 — Private file lifecycle
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%
 flowchart TD
   U0["Analyst selects own-customer upload or download"] --> U1{"Current authority and correct customer?"}
   U1 -->|"No"| U2["Deny; no file bytes; JSON event"]
@@ -121,6 +126,7 @@ flowchart TD
 ### H3 — Customer membership, last administrator and removal
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%
 flowchart TD
   M0["Customer Administrator completes MFA"] --> M1{"Own-customer operation and role allowed?"}
   M1 -->|"No"| M2["Deny; no change; JSON event"]
@@ -138,6 +144,7 @@ flowchart TD
 ### H4 — Platform onboarding and trusted customer routing
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%
 flowchart TD
   P0["Open staff portal; complete required MFA"] --> P1{"Explicit platform operation allowed?"}
   P1 -->|"No or customer-content request"| P2["Deny; no content access; JSON event"]
@@ -155,6 +162,7 @@ flowchart TD
 ### H5 — Read-only Bedrock assistance
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%
 flowchart TD
   B0["Analyst requests assistance"] --> B1{"Caller permitted; sources valid and available?"}
   B1 -->|"No"| B2["Deny or explain missing evidence; manual continuation"]
@@ -173,6 +181,7 @@ flowchart TD
 ### H6 — Read-only partner access
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%
 flowchart TD
   K0["Partner requests a report ID"] --> K1{"Purpose, fields, credentials and limits accepted?"}
   K1 -->|"No"| K2["Keep integration disabled; explicit contract gate"]
@@ -190,6 +199,7 @@ flowchart TD
 ### H7 — JSON event capture and safe failure
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%
 flowchart TD
   J0["Prepare operation outcome; sensitive write not yet committed"] --> J1["Construct event from trusted actor, customer and outcome"]
   J1 --> J2["Minimise; exclude credentials, document bodies and raw AI conversations"]
@@ -205,6 +215,7 @@ flowchart TD
 ### H8 — Dataset expiry and controlled recovery
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%
 flowchart TD
   D0["Scheduled expiry or authorised recovery request"] --> D1{"Correct customer, current policy and operator authority?"}
   D1 -->|"No"| D2["Deny; no cross-customer fallback"]

@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17" type="device">
+  <diagram id="deployment-profiles-v2" name="Deployment profiles | One architecture and application policy">
+    <mxGraphModel dx="1337" dy="709" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1337" pageHeight="709" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Deployment profiles | One architecture and application policy" style="text;html=0;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#0f172a;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="42" y="12" width="1253" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="All protected workloads: MFA | authorisation | customer isolation | encryption | audit | least privilege | secrets | v2.0 | 24 December 2026 | design" style="text;html=0;align=left;verticalAlign=middle;fontSize=14;fontColor=#334155;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="42" y="52" width="1253" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary_cluster_foundation" value="Reviewed delivery source" style="rounded=1;whiteSpace=wrap;html=0;dashed=0;dashPattern=8 5;strokeWidth=2;strokeColor=#334155;fillColor=none;fontColor=#334155;fontSize=16;fontStyle=1;verticalAlign=top;spacingTop=4;align=center;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="54.0" y="163.0" width="739.5" height="156.0" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary_cluster_cloud" value="AWS London | same Terraform modules" style="rounded=1;whiteSpace=wrap;html=0;dashed=0;dashPattern=8 5;strokeWidth=2;strokeColor=#334155;fillColor=none;fontColor=#334155;fontSize=16;fontStyle=1;verticalAlign=top;spacingTop=4;align=center;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="879.0" y="112.0" width="415.5" height="259.5" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary_cluster_local" value="Laptop" style="rounded=1;whiteSpace=wrap;html=0;dashed=0;dashPattern=8 5;strokeWidth=2;strokeColor=#334155;fillColor=none;fontColor=#334155;fontSize=16;fontStyle=1;verticalAlign=top;spacingTop=4;align=center;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="481.5" y="331.0" width="282.0" height="147.0" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary_cluster_show" value="Public static showcase" style="rounded=1;whiteSpace=wrap;html=0;dashed=0;dashPattern=8 5;strokeWidth=2;strokeColor=#334155;fillColor=none;fontColor=#334155;fontSize=16;fontStyle=1;verticalAlign=top;spacingTop=4;align=center;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="480.0" y="490.0" width="285.0" height="147.0" as="geometry" />
+        </mxCell>
+        <mxCell id="CODE" value="One versioned codebase&#10;Security policy + tests" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#f1f5f9;strokeColor=#334155;strokeWidth=1.5;fontColor=#0f172a;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="81.0012" y="231.99976" width="253.4976" height="60.00048" as="geometry" />
+        </mxCell>
+        <mxCell id="TF" value="Reusable Terraform modules&#10;Profile configuration" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#f1f5f9;strokeColor=#334155;strokeWidth=1.5;fontColor=#0f172a;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="478.4982" y="222.99976" width="288.0036" height="60.00048" as="geometry" />
+        </mxCell>
+        <mxCell id="PROD" value="Production full design&#10;Documented / not run" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#f1f5f9;strokeColor=#334155;strokeWidth=1.5;fontColor=#0f172a;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="972.0" y="171.99976" width="229.5" height="60.00048" as="geometry" />
+        </mxCell>
+        <mxCell id="DEMO" value="Demo smallest safe sizes&#10;On demand / destroy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#f1f5f9;strokeColor=#334155;strokeWidth=1.5;fontColor=#0f172a;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="958.5" y="284.49976" width="256.5" height="60.00048" as="geometry" />
+        </mxCell>
+        <mxCell id="LOCAL" value="Docker Compose&#10;Matching auth / policy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#f1f5f9;strokeColor=#334155;strokeWidth=1.5;fontColor=#0f172a;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="508.50059999999996" y="390.99976" width="227.99880000000002" height="60.00048" as="geometry" />
+        </mxCell>
+        <mxCell id="STATIC" value="Static public front end&#10;Recorded walkthrough" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#f1f5f9;strokeColor=#334155;strokeWidth=1.5;fontColor=#0f172a;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="506.99940000000004" y="549.99976" width="231.00119999999998" height="60.00048" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_E01" value="" style="edgeStyle=none;rounded=0;html=0;strokeColor=#475569;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#0f172a;fontSize=13;labelBackgroundColor=#ffffff;exitX=1.000;exitY=0.454;exitPerimeter=0;entryX=0.000;entryY=0.552;entryPerimeter=0;" edge="1" parent="1" source="CODE" target="TF">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="376.49" y="258.34" />
+              <mxPoint x="423.09" y="257.32" />
+            </Array>
+            <mxPoint x="335.02" y="259.25" as="sourcePoint" />
+            <mxPoint x="477.99" y="256.12" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_E01" value="E01 I" style="text;html=0;align=center;verticalAlign=middle;fontSize=13;fontColor=#0f172a;strokeColor=none;fillColor=#ffffff;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="381.5" y="240.25" width="50" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_E04" value="" style="edgeStyle=none;rounded=0;html=0;strokeColor=#475569;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#0f172a;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.813;exitY=1.000;exitPerimeter=0;entryX=0.150;entryY=0.000;entryPerimeter=0;" edge="1" parent="1" source="CODE" target="LOCAL">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="356.95" y="319.05" />
+              <mxPoint x="459.22" y="358.52" />
+            </Array>
+            <mxPoint x="287.17" y="292.09" as="sourcePoint" />
+            <mxPoint x="542.69" y="390.76" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_E04" value="E04 I" style="text;html=0;align=center;verticalAlign=middle;fontSize=13;fontColor=#0f172a;strokeColor=none;fillColor=#ffffff;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="381.5" y="315.25" width="50" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_E05" value="" style="edgeStyle=none;rounded=0;html=0;strokeColor=#475569;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#0f172a;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.647;exitY=1.000;exitPerimeter=0;entryX=0.286;entryY=0.000;entryPerimeter=0;" edge="1" parent="1" source="CODE" target="STATIC">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="318.24" y="354.3" />
+              <mxPoint x="478.5" y="490.0" />
+              <mxPoint x="478.5" y="490.0" />
+              <mxPoint x="478.5" y="490.0" />
+              <mxPoint x="523.75" y="518.59" />
+            </Array>
+            <mxPoint x="245.01" y="292.27" as="sourcePoint" />
+            <mxPoint x="573.15" y="549.78" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_E05" value="E05 P" style="text;html=0;align=center;verticalAlign=middle;fontSize=13;fontColor=#0f172a;strokeColor=none;fillColor=#ffffff;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="381.5" y="399.25" width="50" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_E02" value="" style="edgeStyle=none;rounded=0;html=0;strokeColor=#475569;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#0f172a;fontSize=13;labelBackgroundColor=#ffffff;exitX=1.000;exitY=0.237;exitPerimeter=0;entryX=0.000;entryY=0.709;entryPerimeter=0;" edge="1" parent="1" source="TF" target="PROD">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="828.54" y="230.38" />
+              <mxPoint x="900.19" y="222.46" />
+            </Array>
+            <mxPoint x="766.78" y="237.22" as="sourcePoint" />
+            <mxPoint x="971.64" y="214.56" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_E02" value="E02 I" style="text;html=0;align=center;verticalAlign=middle;fontSize=13;fontColor=#0f172a;strokeColor=none;fillColor=#ffffff;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="811.25" y="210.25" width="50" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_E03" value="" style="edgeStyle=none;rounded=0;html=0;strokeColor=#475569;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#0f172a;fontSize=13;labelBackgroundColor=#ffffff;exitX=1.000;exitY=0.817;exitPerimeter=0;entryX=0.000;entryY=0.218;entryPerimeter=0;" edge="1" parent="1" source="TF" target="DEMO">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="824.21" y="279.7" />
+              <mxPoint x="890.18" y="288.49" />
+            </Array>
+            <mxPoint x="766.78" y="272.03" as="sourcePoint" />
+            <mxPoint x="958.38" y="297.58" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_E03" value="E03 I" style="text;html=0;align=center;verticalAlign=middle;fontSize=13;fontColor=#0f172a;strokeColor=none;fillColor=#ffffff;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="811.25" y="264.25" width="50" height="18" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

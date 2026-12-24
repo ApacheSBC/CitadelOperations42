@@ -1,5 +1,18 @@
 # Citadel Operations — decision log and stack rationale
 
+Revision S3-01 (24 December 2026). Change history: added Session 3 founder selections and ADR links; earlier decisions/candidate stacks retained as history.
+
+## Session 3 confirmed decisions
+
+- One production design and on-demand profiles; no cloud execution or deletion without approval per run.
+- Amazon EKS (Kubernetes) only for long-running container services; existing FastAPI/Jinja2/PostgreSQL and local Compose retained. The candidate single EC2 cloud host is superseded by ADR-02.
+- Dedicated RDS PostgreSQL instance per customer (cost review before provisioning).
+- Keycloak; mandatory MFA for all human users, superseding admin-only wording in LP-04 and SR-01.
+- AWS Bedrock architecture and customer-local pgvector knowledge bases, London-only; chat is design only for now. Exact model remains an implementation gate.
+- Add services only for justified requirements; no stream/live connection service without new requirement.
+
+See [ADR-01–16](docs/architecture/v2/decision-records.md) for statuses, options, consequences and requirement mapping. Numerical spending cap and partner/outbound details remain open. No risk or cloud run authorised.
+
 Fictional company for training purposes. Updated 24 December 2026.
 Confirmed decisions are separate from recommendations; latest review first.
 
