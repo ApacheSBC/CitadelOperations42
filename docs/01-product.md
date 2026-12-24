@@ -1,6 +1,7 @@
 # Citadel Operations — product and MVP scope
 
-Fictional company for training purposes. Revision S2-02, 24 December 2026.
+Fictional company for training purposes. Revision S3-01, 24 December 2026.
+Change history: record Session 3 architecture selection, all-human MFA and chatbot design-only timing; original MVP and IDs retained.
 Status: founder-approved MVP and LP-01–15 learning profile; implementation gates retained. Source: company.md, Requirements v2,
 Architect response, Security Engineer review and supplied nine-step Session 2 lesson.
 
@@ -16,7 +17,7 @@ uploads and JSON security events; the founder included both Bedrock and the part
 
 ## Roles and permissions
 
-Use founder-approved LP-01–15 in 03-requirements.md for the precise learning-profile
+Mandatory MFA applies to every human user. Use founder-approved LP-01–15 in 03-requirements.md for the precise learning-profile
 permissions and limits. It supersedes the earlier Open grants in this summary;
 any action not granted there is denied. No production or coding sign-off is implied.
 
@@ -39,7 +40,7 @@ any action not granted there is denied. No production or coding sign-off is impl
 | Own-customer user administration | Customer Administrator | MVP — founder approved 24 December 2026 | Grants/lifecycle follow approved LP-02/04/05 |
 | Separate staff/platform admin portal | Citadel Platform Administrator | MVP — founder approved 24 December 2026 | No implied content-analysis permission |
 | JSON security events | Relevant services; authorised security reviewer | MVP — founder approved; lesson requirement | NFR-17; approved LP-11/12; precise reader implementation gated |
-| Bedrock assistant | Permitted Customer Analysts | MVP — founder approved 24 December 2026 | Required overall Build Room capability; do not silently drop it |
+| Bedrock assistant | Permitted Customer Analysts | Full design, implementation deferred by founder in Session 3 | Included in architecture and security modelling; no live chatbot at this stage |
 | Controlled public partner API | Approved partner clients | MVP — founder approved 24 December 2026 | Required overall capability; purpose/operations/scopes Open |
 | Outbound integration | Actor/destination unknown | Not specified; unresolved lesson item | Need purpose, recipient, data, trigger and consent/authority before drawing a real flow |
 | Live feeds, automated imagery interpretation or AI tools | Not agreed | Not included by assumption | Separate decisions if needed |
@@ -57,7 +58,7 @@ Bedrock and separate customer databases/file storage are confirmed. AWS deployme
 in the founder's account is the course constraint; no resources are authorised by
 this document. LP-01–15 supplies approved local service targets, formats/devices, lifecycle
 and grants. Numerical cloud/AI budget and outbound integration remain deferred;
-identity/model/hosting/region and the actual partner contract stay gated.
+Keycloak, EKS, dedicated customer RDS and London are selected for the design; exact model, implementation contract and actual partner contract stay gated.
 
 Proposed business outcome: a permitted analyst can produce an attributable report
 from their customer's supplied evidence. No success metric or percentage is claimed
@@ -68,7 +69,7 @@ agreed. Existing AS-01–10 retain their meaning in the historical v2.
 Core/MVP and the FastAPI/PostgreSQL/simple-front-end/Docker Compose stack were
 approved on 24 December 2026. The founder explicitly deferred the numerical budget
 and outbound integration decision. Do not invent values or an external recipient.
-LP-01–15 grants and local-learning targets were approved; cloud/identity/model
+LP-01–15 grants and local-learning targets were approved; model, implementation settings
 and actual partner/outbound implementation contracts stay gated. Epics and stories
 are now created and linked as recorded
 in session-2-jira-proposals.md and the actual Jira receipt. These edits correct

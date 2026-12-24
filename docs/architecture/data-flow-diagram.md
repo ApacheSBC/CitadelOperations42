@@ -1,5 +1,7 @@
 # Citadel Operations — logical data flow diagram (DFD)
 
+Version 1 historical view. Change history (24 December 2026): superseded by [Architecture v2](v2/data-flow-diagrams.md) upon approval of that design; original content retained below.
+
 Derived from the approved [HLD](../04-architecture.md), [MVP and roles](../01-product.md), [requirements and LP-01–15](../03-requirements.md), and [logical data model](../05-data-model.md). This is a data-flow view of the existing planning baseline; it is not the Session 3 threat model or a physical deployment design.
 
 ## Logical level 1 DFD

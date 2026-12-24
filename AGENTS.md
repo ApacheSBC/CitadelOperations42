@@ -1,5 +1,7 @@
 # Citadel Operations — AI working instructions
 
+Revision S3-01 (24 December 2026). Change history: Session 3 production design, EKS, dedicated RDS, Keycloak MFA for every human user and London Bedrock design-only choices recorded; prior instructions and evidence retained. Read the proposed [Architecture v2](docs/architecture/v2/README.md) and [ADR register](docs/architecture/v2/decision-records.md) for updated selections and remaining gates. No cloud run is authorised by a design approval.
+
 ## Purpose and authority
 
 This fictional Belfast-based geospatial intelligence platform is a six-month

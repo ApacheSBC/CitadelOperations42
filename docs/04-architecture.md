@@ -1,5 +1,7 @@
 # Citadel Operations — high-level design (HLD)
 
+Version 1 historical view. Change history (24 December 2026): superseded by [Architecture v2](architecture/v2/README.md) upon approval of that design; original content retained below.
+
 Fictional company for training purposes. Revision S2-02, 24 December 2026.
 Status: approved logical planning baseline; deployment/implementation not authorised.
 Sources: company.md, 01-product.md, 02-user-flows.md, 03-requirements.md and

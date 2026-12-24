@@ -1,5 +1,7 @@
 # Citadel requirements versions
 
+Revision S3-01 (24 December 2026). Change history: canonical SR-01 and LP-04 incorporate all-human MFA; 75 existing IDs remain. See [production design traceability](../architecture/v2/traceability-and-handover.md).
+
 - **Current approved planning baseline:** [03-requirements.md](../03-requirements.md)
   — nine-step Session 2 format, including product v2 and security-review proposals;
   Approved MVP and LP-01–15 local-learning profile; implementation gates remain

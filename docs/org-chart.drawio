@@ -5,52 +5,52 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#48627b;fontSize=12;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="founder" target="po">
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#334155;fontSize=12;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="founder" target="po">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#48627b;fontSize=12;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="po" target="ux">
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#334155;fontSize=12;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="po" target="ux">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#48627b;fontSize=12;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="po" target="fs">
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#334155;fontSize=12;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="po" target="fs">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#48627b;fontSize=12;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="po" target="data">
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#334155;fontSize=12;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="po" target="data">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#48627b;fontSize=12;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="po" target="qa">
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#334155;fontSize=12;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="po" target="qa">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#48627b;fontSize=12;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="security" target="qa">
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#334155;fontSize=12;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="security" target="qa">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#48627b;fontSize=12;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="security" target="po">
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#334155;fontSize=12;labelBackgroundColor=#f8fafc;" edge="1" parent="1" source="security" target="po">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="founder" value="Founder / company owner&#10;User" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f0f8;strokeColor=#48627b;fontColor=#18334e;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="founder" value="Founder / company owner&#10;User" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f1f5f9;strokeColor=#334155;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1">
           <mxGeometry x="350" y="85" width="300" height="75" as="geometry" />
         </mxCell>
-        <mxCell id="po" value="Product owner&#10;AI role" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f0f8;strokeColor=#48627b;fontColor=#18334e;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="po" value="Product owner&#10;AI role" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f1f5f9;strokeColor=#334155;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1">
           <mxGeometry x="350" y="220" width="300" height="75" as="geometry" />
         </mxCell>
-        <mxCell id="ux" value="UX Designer / UI/UX&#10;AI role" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f0f8;strokeColor=#48627b;fontColor=#18334e;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="ux" value="UX Designer / UI/UX&#10;AI role" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f1f5f9;strokeColor=#334155;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1">
           <mxGeometry x="20" y="410" width="175" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="fs" value="Architect / Full-stack&#10;AI role" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f0f8;strokeColor=#48627b;fontColor=#18334e;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="fs" value="Architect / Full-stack&#10;AI role" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f1f5f9;strokeColor=#334155;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1">
           <mxGeometry x="215" y="410" width="175" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="data" value="Data Engineer&#10;AI role" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f0f8;strokeColor=#48627b;fontColor=#18334e;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="data" value="Data Engineer&#10;AI role" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f1f5f9;strokeColor=#334155;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1">
           <mxGeometry x="410" y="410" width="175" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="qa" value="QA Lead&#10;AI role" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f0f8;strokeColor=#48627b;fontColor=#18334e;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="qa" value="QA Lead&#10;AI role" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f1f5f9;strokeColor=#334155;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1">
           <mxGeometry x="605" y="410" width="175" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="security" value="Only security engineer&#10;User - advises every team" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f0f8;strokeColor=#48627b;fontColor=#18334e;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="security" value="Only security engineer&#10;User - advises every team" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f1f5f9;strokeColor=#334155;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1">
           <mxGeometry x="780" y="110" width="320" height="95" as="geometry" />
         </mxCell>
-        <mxCell id="note" value="Source: user-supplied Company Summary.&#10;AI assistants support functional roles.&#10;Founder is sole human decision-maker and security engineer." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f0f8;strokeColor=#48627b;fontColor=#18334e;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="note" value="Source: user-supplied Company Summary.&#10;AI assistants support functional roles.&#10;Founder is sole human decision-maker and security engineer." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f1f5f9;strokeColor=#334155;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1">
           <mxGeometry x="260" y="610" width="650" height="100" as="geometry" />
         </mxCell>
-      <mxCell id="ai" value="AI Engineer&#10;AI role" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f0f8;strokeColor=#48627b;fontColor=#18334e;fontSize=16;" vertex="1" parent="1"><mxGeometry x="800" y="410" width="175" height="80" as="geometry" /></mxCell><mxCell id="edge-ai" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#48627b;" edge="1" parent="1" source="po" target="ai"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="delivery" value="Delivery Lead&#10;AI role" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f0f8;strokeColor=#48627b;fontColor=#18334e;fontSize=16;" vertex="1" parent="1"><mxGeometry x="995" y="410" width="175" height="80" as="geometry" /></mxCell><mxCell id="edge-delivery" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#48627b;" edge="1" parent="1" source="po" target="delivery"><mxGeometry relative="1" as="geometry" /></mxCell></root>
+      <mxCell id="ai" value="AI Engineer&#10;AI role" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f1f5f9;strokeColor=#334155;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1"><mxGeometry x="800" y="410" width="175" height="80" as="geometry" /></mxCell><mxCell id="edge-ai" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#334155;" edge="1" parent="1" source="po" target="ai"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="delivery" value="Delivery Lead&#10;AI role" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f1f5f9;strokeColor=#334155;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1"><mxGeometry x="995" y="410" width="175" height="80" as="geometry" /></mxCell><mxCell id="edge-delivery" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#334155;" edge="1" parent="1" source="po" target="delivery"><mxGeometry relative="1" as="geometry" /></mxCell></root>
     </mxGraphModel>
   </diagram>
 </mxfile>
