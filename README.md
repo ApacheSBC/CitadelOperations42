@@ -61,7 +61,10 @@ Mermaid document is the current proposal, not a claim that draw.io was updated.
 The tracked pre-commit hook is enabled locally and its synthetic blocked/clean
 commit checks passed. See the proof and status record for scope and limitations.
 Repository remains public by explicit founder exception to the lesson rule.
-App register publication requires founder approval; no post is claimed.
+The founder’s existing App register company-summary post is confirmed by the
+screenshot supplied on 24 December 2026: posted 9 November, with Charlie Banyard’s
+reply on 11 November. KAN-15 and Session 1 planning KAN-4 are Done. No duplicate
+post was sent by this agent.
 
 Based on the Cyber Agoge Project Build Room starter, adapted for Citadel Operations.
 

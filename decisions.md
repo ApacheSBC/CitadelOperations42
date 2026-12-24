@@ -3,6 +3,14 @@
 Fictional company for training purposes. Updated 24 December 2026.
 Confirmed decisions are separate from recommendations; latest review first.
 
+## 24 December 2026 — original App register post verified
+
+Founder-supplied screenshot confirms Aaron Doran’s Citadel Operations company
+summary was posted on 9 November and Charlie Banyard replied on 11 November.
+The earlier agent assumption that it was unposted was incorrect. KAN-15 and the
+Session 1 company-planning epic KAN-4 are Done. No new/duplicate post was sent.
+Existing security implementation/verification tickets remain open for later work.
+
 ## 24 December 2026 — founder approval of risk appetite and completed planning
 
 Founder instruction: “Approve it all! I want shit done.” The founder approved the

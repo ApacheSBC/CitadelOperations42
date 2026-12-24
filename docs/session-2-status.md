@@ -16,7 +16,7 @@ checklist item or external post has been completed.
 | 6 — Jira | 23 FR stories (KAN-30–52); seven security tasks reused (KAN-16–22), 66 security/story issue links verified and 14 epic document links created. Existing descriptions/labels/parents retained. NFRs are relevant-story acceptance rules, not automatic tasks. No status/sprint/ready-to-build changes. |
 | 7 — Architecture | Whole-platform Mermaid architecture rendered and inspected on GitHub; separate customer databases/stores, labelled flows and trust boundaries. Outbound business integration explicitly deferred. Older draw.io retained as legacy. |
 | 8 — Stack | Two-stack comparison retained; founder selected FastAPI/PostgreSQL/simple web front end/Docker Compose, with date/reasons in decisions.md. No hosting resources or spending authorised. |
-| 9 — Publication | Reviewed changes committed and pushed on docs/kan-5-session-2-closeout; PR #4 open and unmerged. All available run prompts saved. App register post remains unsent. |
+| 9 — Publication | Reviewed changes committed and pushed on docs/kan-5-session-2-closeout; PR #4 open and unmerged. All available run prompts saved. The original App register company-summary post is confirmed from 9 November; no new post was sent by this agent. |
 
 Four existing Confluence pages — decisions, product, architecture and security —
 were updated with the current approved planning baseline while retaining prior
@@ -47,5 +47,14 @@ KAN-5 is now Done for completed Session 2 planning/design. KAN-6 (company story)
 KAN-10 (worst day/risk appetite), KAN-11 (architecture design) and KAN-13 (repository
 setup) are also Done. The founder approved the stated risk appetite and separately
 approved the prepared between-session homework for publication, superseding its
-earlier local-only state. Feature implementation tickets remain open. Session 1
-App register publication (KAN-15) is still To Do; it is not misrepresented as sent.
+earlier local-only state. Feature implementation tickets remain open. The founder’s screenshot subsequently confirmed the original Session 1 App register
+post from 9 November with Charlie’s reply on 11 November; KAN-15 and KAN-4 are Done.
+
+## App register evidence correction — 24 December 2026
+
+The founder supplied a screenshot of “App register: post your company here”. It
+shows Aaron Doran’s Citadel Operations summary dated 9 November and Charlie
+Banyard’s feedback dated 11 November. The earlier unposted assumption was wrong.
+KAN-15 and Session 1 planning KAN-4 were marked Done using that evidence. No new
+or duplicate community comment was posted. This verifies the original company
+summary; it does not invent evidence of later progress replies.
