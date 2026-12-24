@@ -107,3 +107,13 @@ network controls remain Open. Stack 1 (FastAPI/PostgreSQL/simple frontend/Compos
 is selected; this does not approve any particular hosting service. The Mermaid architecture rendered successfully on GitHub and was inspected on
 24 December 2026. No full diagram-based threat model or passing implementation
 test is claimed.
+
+## Between-session data-model handover
+
+[05-data-model.md](05-data-model.md) proposes the logical tables/relationships for
+the already-approved requirements. Minimal shared identity/routing metadata is
+separated from the customer content model, instantiated independently in each
+customer database; file bytes remain in each customer's separate private store.
+No database, identity service, new AI memory/index or cloud resource is created.
+See [pre-session-3-homework.md](pre-session-3-homework.md) for feature-flow coverage.
+The Session 3 STRIDE exercise remains separate.

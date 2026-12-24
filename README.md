@@ -81,3 +81,13 @@ The hook blocks commits if gitleaks is unavailable. A synthetic blocked-commit
 and clean-commit test passed on 24 December 2026 using a temporary repository;
 see docs/security/secret-scanning-proof.json. No real credentials were used.
 Local Git hooks can be bypassed and do not provide an absolute no-secret guarantee.
+
+## Homework after Session 2 and before Session 3
+
+This is a separate stage, not unfinished Session 2 work. See
+[feature coverage and necessary corrections](docs/pre-session-3-homework.md),
+[expanded user flows](docs/02-user-flows.md) and
+[logical data model](docs/05-data-model.md). Existing requirements/Jira records are
+reused. The homework logical model/flows and reviewed tracker housekeeping were approved
+by the founder on 24 December 2026. No Session 3 STRIDE, application coding or
+cloud work is included.

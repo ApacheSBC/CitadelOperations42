@@ -40,3 +40,12 @@ Original requirements v1/v2, Architect response/challenge log, Security Engineer
 review/original and mapped securing approach, saved prompts, Jira key/operation
 receipts and secret-scanning proof are in the same branch. The local review diff
 was an intermediate snapshot; canonical documents are committed separately.
+
+## Founder-approved completion status update — 24 December 2026
+
+KAN-5 is now Done for completed Session 2 planning/design. KAN-6 (company story),
+KAN-10 (worst day/risk appetite), KAN-11 (architecture design) and KAN-13 (repository
+setup) are also Done. The founder approved the stated risk appetite and separately
+approved the prepared between-session homework for publication, superseding its
+earlier local-only state. Feature implementation tickets remain open. Session 1
+App register publication (KAN-15) is still To Do; it is not misrepresented as sent.

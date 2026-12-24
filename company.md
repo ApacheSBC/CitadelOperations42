@@ -47,3 +47,12 @@ and the founder's instructions; 24 December 2026. No application is implemented.
   build them and needed changes; Security Engineer specifies how to secure the
   design and needed changes. Product Owner records agreed specialist changes.
   The founder is the sole human decision-maker and accountable Security Engineer.
+
+## Approved worst day and risk appetite — 24 December 2026
+
+Worst day: one customer accesses another customer's records or files through any channel.
+
+Approved risk appetite: do not release with known cross-customer access paths,
+exposed credentials or untested privileged access; the founder must confirm
+acceptable residual risks before release. Founder approval recorded in decisions.md
+and Confluence Company story/Decisions log. Implementation/testing remains separate.

@@ -3,6 +3,24 @@
 Fictional company for training purposes. Updated 24 December 2026.
 Confirmed decisions are separate from recommendations; latest review first.
 
+## 24 December 2026 — founder approval of risk appetite and completed planning
+
+Founder instruction: “Approve it all! I want shit done.” The founder approved the
+existing company story, stated risk appetite, completed planning/setup records
+and the previously prepared between-session homework for publication.
+
+Worst day: one customer accesses another customer's records or files through any channel.
+
+Approved risk appetite: do not release with known cross-customer access paths,
+exposed credentials or untested privileged access; the founder must confirm
+acceptable residual risks before release.
+
+This supersedes the earlier proposal-only risk-appetite and local-drafts-only
+homework decisions. It approves the logical homework model/flows and reviewed
+Jira housekeeping, with no new tickets. It does not merge PR #4 or authorise
+application coding, cloud resources, external community posting or blanket
+acceptance of individual risks. Budget and outbound integration remain deferred.
+
 ## 24 December 2026 — final review approval
 
 Founder approved LP-01–15, seven MVP epics, 23 FR stories, updates to KAN-16–22

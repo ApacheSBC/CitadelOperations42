@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-24",
+  "approval": "Approve it all! I want shit done.",
+  "new_tickets": 0,
+  "existing_story_addenda": 23,
+  "security_links_added": 15,
+  "parent_corrections": {
+    "KAN-42": "KAN-24",
+    "KAN-43": "KAN-24",
+    "KAN-44": "KAN-26"
+  },
+  "completed_planning_setup": [
+    "KAN-5",
+    "KAN-6",
+    "KAN-10",
+    "KAN-11",
+    "KAN-13"
+  ],
+  "feature_stories_completed": 0,
+  "sprint_started": false,
+  "ready_to_build_labels_added": false,
+  "risk_appetite": "Approved: do not release with known cross-customer access paths, exposed credentials or untested privileged access; founder must confirm acceptable residual risks before release.",
+  "pr": "https://github.com/ApacheSBC/CitadelOperations42/pull/4",
+  "merged": false,
+  "app_register_post_sent": false
+}

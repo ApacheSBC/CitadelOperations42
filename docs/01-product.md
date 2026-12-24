@@ -34,12 +34,12 @@ any action not granted there is denied. No production or coding sign-off is impl
 | --- | --- | --- | --- |
 | Public website and secure login | Visitors and permitted users | MVP — founder approved 24 December 2026 | Lesson required; public informational capability added explicitly as FR-23 |
 | Authorised observation/imagery workspace | Customer Analyst | MVP — founder approved 24 December 2026 | FR-02–04; fake/supplied records, no live feed assumed |
-| Findings, assessments and reports | Customer Analyst | MVP — founder approved 24 December 2026 | FR-04/05/16/17; candidate core workflow |
-| Private file upload/retrieval | Permitted customer users | MVP — founder approved 24 December 2026 | Lesson required overall; formats/limits Open |
-| Own-customer user administration | Customer Administrator | MVP — founder approved 24 December 2026 | Grants and account lifecycle Open |
+| Findings, assessments and reports | Customer Analyst | MVP — founder approved 24 December 2026 | FR-04/05/16/17; approved core workflow |
+| Private file upload/retrieval | Permitted customer users | MVP — founder approved 24 December 2026 | Formats/limits follow approved LP-06; implementation checks remain |
+| Own-customer user administration | Customer Administrator | MVP — founder approved 24 December 2026 | Grants/lifecycle follow approved LP-02/04/05 |
 | Separate staff/platform admin portal | Citadel Platform Administrator | MVP — founder approved 24 December 2026 | No implied content-analysis permission |
-| JSON security events | Relevant services; authorised security reviewer | MVP — founder approved; lesson requirement | NFR-17; events/readers/retention Open |
-| Bedrock assistant | Users to be approved | MVP — founder approved 24 December 2026 | Required overall Build Room capability; do not silently drop it |
+| JSON security events | Relevant services; authorised security reviewer | MVP — founder approved; lesson requirement | NFR-17; approved LP-11/12; precise reader implementation gated |
+| Bedrock assistant | Permitted Customer Analysts | MVP — founder approved 24 December 2026 | Required overall Build Room capability; do not silently drop it |
 | Controlled public partner API | Approved partner clients | MVP — founder approved 24 December 2026 | Required overall capability; purpose/operations/scopes Open |
 | Outbound integration | Actor/destination unknown | Not specified; unresolved lesson item | Need purpose, recipient, data, trigger and consent/authority before drawing a real flow |
 | Live feeds, automated imagery interpretation or AI tools | Not agreed | Not included by assumption | Separate decisions if needed |
@@ -55,8 +55,9 @@ source-linked report. The founder approved the core/MVP package with Bedrock and
 Use fictional/synthetic data and the founder's authorised accounts only. AWS
 Bedrock and separate customer databases/file storage are confirmed. AWS deployment
 in the founder's account is the course constraint; no resources are authorised by
-this document. The numerical cloud/AI budget, region, service targets, supported
-formats/devices, privacy/lifecycle policy and exact grants remain Open.
+this document. LP-01–15 supplies approved local service targets, formats/devices, lifecycle
+and grants. Numerical cloud/AI budget and outbound integration remain deferred;
+identity/model/hosting/region and the actual partner contract stay gated.
 
 Proposed business outcome: a permitted analyst can produce an attributable report
 from their customer's supplied evidence. No success metric or percentage is claimed
@@ -70,4 +71,5 @@ and outbound integration decision. Do not invent values or an external recipient
 LP-01–15 grants and local-learning targets were approved; cloud/identity/model
 and actual partner/outbound implementation contracts stay gated. Epics and stories
 are now created and linked as recorded
-in session-2-jira-proposals.md; no Jira changes have been made.
+in session-2-jira-proposals.md and the actual Jira receipt. These edits correct
+superseded draft wording; they do not reopen the approved MVP.

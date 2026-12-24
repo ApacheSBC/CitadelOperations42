@@ -59,10 +59,10 @@ flowchart TD
   A2 -->|"Yes"| A4["Inspect permitted membership or processing metadata"]
   A4 --> A5{"Customer-content access requested?"}
   A5 -->|"Yes; no explicit grant"| A6["Deny content access; use authorised support route"]
-  A5 -->|"No; permitted operation"| A7["Apply approved onboarding, suspension or support operation"]
+  A5 -->|"No; permitted operation"| A7["Prepare approved onboarding, suspension or support operation"]
   A7 --> A8{"Required service and audit available?"}
   A8 -->|"No"| A9["Apply approved failure policy; no false success"]
-  A8 -->|"Yes"| A10["Record actor, customer, action and result as JSON"]
+  A8 -->|"Yes"| A10["Apply permitted change with required JSON audit outcome"]
   A10 --> A11["Confirm outcome without exposing customer content"]
 ```
 
@@ -71,3 +71,156 @@ flowchart TD
 Wrong password, denied permission, failed upload, unavailable/ungrounded AI and
 conflicting saves are represented. Core/MVP and the LP-01–15 staff permissions are approved. Both Mermaid flows were rendered and inspected on GitHub on 24 December 2026.
 This verifies diagram rendering, not application execution or working safeguards.
+
+## Between-session homework flows
+
+Prepared 24 December 2026 for the homework AFTER Session 2 and BEFORE Session 3.
+These extend the two approved flows above without reopening scope. They are
+Architect design drafts against approved LP-01–15, not working controls or a
+Session 3 STRIDE exercise. External provider/partner choices remain explicit gates.
+
+### H1 — Website, sign-in, invitation, recovery and logout
+
+```mermaid
+flowchart TD
+  L0["Open public website"] --> L1{"Protected access requested?"}
+  L1 -->|"No"| L2["Show approved public information only"]
+  L1 -->|"Yes"| L3{"Sign in, activate invitation or recover?"}
+  L3 -->|"Invitation"| L4{"Authorised, single-use, unexpired invitation?"}
+  L3 -->|"Recovery"| L5["Established identity recovery; no extra rights"]
+  L4 -->|"Yes"| L6["Complete required authentication"]
+  L4 -->|"No"| L8["Generic error; throttle failures; JSON event"]
+  L5 --> L6
+  L3 -->|"Sign in"| L6
+  L6 --> L7{"Identity, membership and required MFA valid?"}
+  L7 -->|"No"| L8["Generic error; throttle failures; JSON event"]
+  L7 -->|"Yes"| L9["Open permitted customer workspace"]
+  L9 --> L10{"Logout, expiry or rights removed?"}
+  L10 -->|"Yes"| L11["Reject old authority on next protected request"]
+  L10 -->|"No"| L12["Recheck permission for each operation"]
+  L12 --> L9
+```
+
+### H2 — Private file lifecycle
+
+```mermaid
+flowchart TD
+  U0["Analyst selects own-customer upload or download"] --> U1{"Current authority and correct customer?"}
+  U1 -->|"No"| U2["Deny; no file bytes; JSON event"]
+  U1 -->|"Upload"| U3["Create private pending source revision"]
+  U3 --> U4{"PDF, JPEG or PNG; at most 10 MiB; content valid?"}
+  U4 -->|"No or validation failure"| U5["Rejected or unavailable; no analysis or AI access"]
+  U4 -->|"Yes"| U6["Mark available; retain owner and provenance"]
+  U1 -->|"Download"| U7{"Source revision available and still permitted?"}
+  U7 -->|"No"| U2
+  U7 -->|"Yes"| U8["Return private validated file through authorised path"]
+  U6 --> U9["Record minimised outcome and show accurate state"]
+  U8 --> U9
+```
+
+### H3 — Customer membership, last administrator and removal
+
+```mermaid
+flowchart TD
+  M0["Customer Administrator completes MFA"] --> M1{"Own-customer operation and role allowed?"}
+  M1 -->|"No"| M2["Deny; no change; JSON event"]
+  M1 -->|"Invitation"| M3["Prepare authorised 24-hour single-use invitation"]
+  M1 -->|"Role change or removal"| M4{"Would final active administrator be lost?"}
+  M4 -->|"Yes"| M5["Refuse; activate replacement before transfer"]
+  M4 -->|"No"| M6{"Current version and required audit available?"}
+  M6 -->|"No"| M7["Conflict or safe failure; preserve current membership"]
+  M6 -->|"Yes"| M8["Save permitted change; record JSON event"]
+  M8 --> M9["Removed rights denied on next protected request"]
+  M3 --> M6
+  M8 -->|"Invitation"| M10["Activation uses validated invitation and required authentication"]
+```
+
+### H4 — Platform onboarding and trusted customer routing
+
+```mermaid
+flowchart TD
+  P0["Open staff portal; complete required MFA"] --> P1{"Explicit platform operation allowed?"}
+  P1 -->|"No or customer-content request"| P2["Deny; no content access; JSON event"]
+  P1 -->|"Onboarding or routing"| P3["Resolve intended customer and distinct resource handles"]
+  P3 --> P4{"Store owner binding and initial administrator consistent?"}
+  P4 -->|"No"| P5["Fail closed; do not activate or use another store"]
+  P4 -->|"Yes"| P6{"Required audit available?"}
+  P6 -->|"No"| P5
+  P6 -->|"Yes"| P7["Apply validated onboarding or permitted metadata change"]
+  P1 -->|"Approved suspension or support"| P8["Prepare permitted operational metadata change only"]
+  P7 --> P9["Record minimised result; no analyst privilege implied"]
+  P8 --> P6
+```
+
+### H5 — Read-only Bedrock assistance
+
+```mermaid
+flowchart TD
+  B0["Analyst requests assistance"] --> B1{"Caller permitted; sources valid and available?"}
+  B1 -->|"No"| B2["Deny or explain missing evidence; manual continuation"]
+  B1 -->|"Yes"| B3["Retrieve only current caller-authorised source revisions"]
+  B3 --> B4{"LP-13 bounds and provider enablement gates satisfied?"}
+  B4 -->|"No"| B2
+  B4 -->|"Yes"| B5["Send minimised bounded context to approved Bedrock model"]
+  B5 --> B6{"Answer available within 30 seconds with supporting evidence?"}
+  B6 -->|"No"| B2
+  B6 -->|"Yes"| B7["Display inert candidate answer and source revisions"]
+  B7 --> B8["Human reviews; no state-changing tools or operational decision"]
+  B2 --> B9["Record outcome without raw prompt or document body"]
+  B8 --> B9
+```
+
+### H6 — Read-only partner access
+
+```mermaid
+flowchart TD
+  K0["Partner requests a report ID"] --> K1{"Purpose, fields, credentials and limits accepted?"}
+  K1 -->|"No"| K2["Keep integration disabled; explicit contract gate"]
+  K1 -->|"Yes"| K3["Validate current client authority and derive customer scope"]
+  K3 --> K4{"Active credential; allowed operation; report allowlisted?"}
+  K4 -->|"No"| K5["Deny safely; no content or membership change"]
+  K4 -->|"Yes"| K6["Resolve correct customer store and validate report ownership"]
+  K6 --> K7{"Permitted fields and approved request bounds?"}
+  K7 -->|"No"| K5
+  K7 -->|"Yes"| K8["Return approved report fields only"]
+  K5 --> K9["Record minimised JSON event"]
+  K8 --> K9
+```
+
+### H7 — JSON event capture and safe failure
+
+```mermaid
+flowchart TD
+  J0["Prepare operation outcome; sensitive write not yet committed"] --> J1["Construct event from trusted actor, customer and outcome"]
+  J1 --> J2["Minimise; exclude credentials, document bodies and raw AI conversations"]
+  J2 --> J3{"Schema valid and required event storage available?"}
+  J3 -->|"Yes"| J4["Store protected JSON event with correlation reference"]
+  J3 -->|"No; security-sensitive write"| J5["Refuse write; report safe failure without false success"]
+  J3 -->|"No; other operation"| J6["Use explicit operation-specific failure rule; do not invent success"]
+  J4 --> J7{"Reader or alteration request permitted?"}
+  J7 -->|"No"| J8["Deny event disclosure or tampering"]
+  J7 -->|"Authorised security review"| J9["Show permitted minimised event metadata only"]
+```
+
+### H8 — Dataset expiry and controlled recovery
+
+```mermaid
+flowchart TD
+  D0["Scheduled expiry or authorised recovery request"] --> D1{"Correct customer, current policy and operator authority?"}
+  D1 -->|"No"| D2["Deny; no cross-customer fallback"]
+  D1 -->|"Expiry"| D3["Expire customer dataset and actual derived copies together"]
+  D3 --> D4["Apply 30-day audit and seven-day backup rules separately"]
+  D1 -->|"Recovery"| D5["Restore correct customer backup into isolated verification context"]
+  D5 --> D6["Reapply current dataset expiry and account permissions"]
+  D6 --> D7{"Owner, source revisions and current policy checks pass?"}
+  D7 -->|"No"| D8["Keep restored dataset inaccessible; record failure"]
+  D7 -->|"Yes"| D9["Permit authorised access; record recovery time and data-loss evidence"]
+  D4 --> D10["Verify expired content cannot be read or retrieved by AI"]
+```
+
+### Added-flow verification boundary
+
+New H1–H8 sources are checked separately; no rendering or application test is
+claimed before performed. The two original core/staff render checks above remain
+valid for their saved baseline. Feature/requirement/Jira coverage and needed tracker
+corrections are in [pre-session-3-homework.md](pre-session-3-homework.md).

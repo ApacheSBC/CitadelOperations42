@@ -1,0 +1,610 @@
+{
+  "date": "2026-12-24",
+  "status": "APPLIED — founder approval on 24 December 2026 superseded local-only draft decision",
+  "new_tickets": 0,
+  "missing_security_links": [
+    {
+      "story": "KAN-36",
+      "security_task": "KAN-16"
+    },
+    {
+      "story": "KAN-40",
+      "security_task": "KAN-16"
+    },
+    {
+      "story": "KAN-40",
+      "security_task": "KAN-17"
+    },
+    {
+      "story": "KAN-40",
+      "security_task": "KAN-19"
+    },
+    {
+      "story": "KAN-40",
+      "security_task": "KAN-22"
+    },
+    {
+      "story": "KAN-42",
+      "security_task": "KAN-16"
+    },
+    {
+      "story": "KAN-42",
+      "security_task": "KAN-17"
+    },
+    {
+      "story": "KAN-43",
+      "security_task": "KAN-16"
+    },
+    {
+      "story": "KAN-43",
+      "security_task": "KAN-17"
+    },
+    {
+      "story": "KAN-43",
+      "security_task": "KAN-22"
+    },
+    {
+      "story": "KAN-44",
+      "security_task": "KAN-17"
+    },
+    {
+      "story": "KAN-48",
+      "security_task": "KAN-21"
+    },
+    {
+      "story": "KAN-48",
+      "security_task": "KAN-22"
+    },
+    {
+      "story": "KAN-51",
+      "security_task": "KAN-21"
+    },
+    {
+      "story": "KAN-51",
+      "security_task": "KAN-22"
+    }
+  ],
+  "parent_corrections": {
+    "KAN-42": "KAN-24",
+    "KAN-43": "KAN-24",
+    "KAN-44": "KAN-26"
+  },
+  "features": [
+    {
+      "id": "H1",
+      "name": "Public website and customer access",
+      "flow": "H1",
+      "fr": [
+        "FR-01",
+        "FR-13",
+        "FR-14",
+        "FR-23"
+      ],
+      "jira": [
+        "KAN-30",
+        "KAN-42",
+        "KAN-43",
+        "KAN-52"
+      ],
+      "sr": [
+        "SR-01",
+        "SR-02",
+        "SR-03",
+        "SR-04",
+        "SR-08"
+      ],
+      "happy": "Given an active permitted customer account, when it completes required authentication, then the correct workspace opens; after logout the old session is rejected.",
+      "negative": "Given invalid credentials, expired/reused invitation or disabled membership, when protected access is attempted, then no customer data is returned; use LP-04/05 for limits and expiry.",
+      "misuses": [
+        [
+          "Discover registered users through login/recovery errors",
+          "SR-02/03",
+          "Compare unknown-account and wrong-password responses; no account-existence disclosure."
+        ],
+        [
+          "Reuse a logged-out or disabled-user session",
+          "SR-03/04",
+          "Replay it on the next protected request and require denial."
+        ],
+        [
+          "Bypass required administrator MFA or login limits",
+          "SR-01/02",
+          "Incomplete MFA grants no protected access; the sixth wrong attempt within 15 minutes is throttled."
+        ]
+      ]
+    },
+    {
+      "id": "H2",
+      "name": "Observation/imagery workspace",
+      "flow": "C0–C11 in existing core flow",
+      "fr": [
+        "FR-02",
+        "FR-03",
+        "FR-11"
+      ],
+      "jira": [
+        "KAN-31",
+        "KAN-32",
+        "KAN-40"
+      ],
+      "sr": [
+        "SR-03",
+        "SR-05",
+        "SR-07"
+      ],
+      "happy": "Given a permitted analyst and supplied own-customer observations, when a record is selected, then its authorised data and capture/ingest timestamps are shown.",
+      "negative": "Given missing timestamps, unavailable sources or a wrong-customer ID, when requested, then show an accurate missing/failure state or deny access; never imply a live feed.",
+      "misuses": [
+        [
+          "Substitute another customer’s record ID",
+          "SR-05",
+          "Use matching local IDs in both databases; the A request cannot read B."
+        ],
+        [
+          "Supply an invented customer route or role",
+          "SR-03/05",
+          "Ignore untrusted routing/role claims and deny invalid trusted membership."
+        ],
+        [
+          "Put active content in an observation description",
+          "SR-07",
+          "Display inert text; no unintended browser action or query behaviour."
+        ]
+      ]
+    },
+    {
+      "id": "H3",
+      "name": "Findings, assessments and reports",
+      "flow": "C11–C21 in existing core flow",
+      "fr": [
+        "FR-04",
+        "FR-05",
+        "FR-16",
+        "FR-17"
+      ],
+      "jira": [
+        "KAN-33",
+        "KAN-34",
+        "KAN-45",
+        "KAN-46"
+      ],
+      "sr": [
+        "SR-05",
+        "SR-07",
+        "SR-13",
+        "SR-23"
+      ],
+      "happy": "Given an analyst’s permitted source revision, when own findings and a report revision are saved, then trusted author/customer/time and the supporting revision links remain attributable.",
+      "negative": "Given another analyst’s work, an unauthorised source or a stale edit version, when an amendment is attempted, then deny it or return a conflict without silent overwrite; LP-01/07 applies.",
+      "misuses": [
+        [
+          "Forge the finding/report author or customer",
+          "SR-05/23",
+          "Server-authoritative attribution must remain unchanged or reject the write."
+        ],
+        [
+          "Change evidence silently after a report is saved",
+          "SR-13/23",
+          "Retrieve the old report revision; it keeps its original evidence links and visible amendment state."
+        ],
+        [
+          "Execute supplied text through report rendering",
+          "SR-07/23",
+          "Harmless active-content markers remain inert in included viewer formats."
+        ]
+      ]
+    },
+    {
+      "id": "H4",
+      "name": "Private file upload/retrieval",
+      "flow": "H2",
+      "fr": [
+        "FR-06",
+        "FR-18"
+      ],
+      "jira": [
+        "KAN-35",
+        "KAN-47"
+      ],
+      "sr": [
+        "SR-05",
+        "SR-06",
+        "SR-09",
+        "SR-15"
+      ],
+      "happy": "Given a permitted analyst and valid PDF/JPEG/PNG up to 10 MiB, when upload validation succeeds, then the own-customer file becomes available privately with its source revision.",
+      "negative": "Given oversized/mismatched content or failed validation, when uploaded, then it stays unavailable/rejected; pending or other-customer files cannot be downloaded or retrieved for AI.",
+      "misuses": [
+        [
+          "Read a different customer’s file or delegated URL",
+          "SR-05/06",
+          "Wrong-customer and unauthenticated retrieval return no file bytes."
+        ],
+        [
+          "Disguise disallowed content with a permitted extension",
+          "SR-09",
+          "Content/format checks reject the harmless mismatch and keep it out of analysis."
+        ],
+        [
+          "Use oversized/repeated submissions to exceed bounds",
+          "SR-09/15",
+          "Over-10-MiB input is rejected; retries cannot expose pending content or run unbounded processing."
+        ]
+      ]
+    },
+    {
+      "id": "H5",
+      "name": "Own-customer account administration",
+      "flow": "H3",
+      "fr": [
+        "FR-07",
+        "FR-11",
+        "FR-13",
+        "FR-14",
+        "FR-15"
+      ],
+      "jira": [
+        "KAN-36",
+        "KAN-40",
+        "KAN-42",
+        "KAN-43",
+        "KAN-44"
+      ],
+      "sr": [
+        "SR-01",
+        "SR-02",
+        "SR-04",
+        "SR-05",
+        "SR-08",
+        "SR-13"
+      ],
+      "happy": "Given an MFA-authenticated Customer Administrator, when an approved own-customer invitation or role change is completed, then only Analyst/Customer Administrator rights are assigned and an event is recorded.",
+      "negative": "Given another customer, a platform-role request, a stale update or the last active administrator, when removal/escalation is attempted, then deny it or return a conflict; removed rights cease on the next protected request.",
+      "misuses": [
+        [
+          "Grant a platform role from customer administration",
+          "SR-02/05",
+          "The direct privileged request is denied; no privilege change occurs."
+        ],
+        [
+          "Remove or downgrade the final administrator",
+          "SR-05/13",
+          "Both sequential and concurrent attempts preserve at least one active administrator."
+        ],
+        [
+          "Submit a forged browser request to alter membership",
+          "SR-08",
+          "Chosen session/origin protection rejects it without a membership change."
+        ]
+      ]
+    },
+    {
+      "id": "H6",
+      "name": "Separate staff/platform admin portal",
+      "flow": "Existing A0–A11 and H4",
+      "fr": [
+        "FR-08",
+        "FR-12",
+        "FR-22"
+      ],
+      "jira": [
+        "KAN-37",
+        "KAN-41",
+        "KAN-51"
+      ],
+      "sr": [
+        "SR-01",
+        "SR-05",
+        "SR-10",
+        "SR-13",
+        "SR-14"
+      ],
+      "happy": "Given an authenticated platform administrator with completed MFA, when approved onboarding/routing/support metadata work is performed, then a valid separate customer route is established or the permitted operation succeeds with audit.",
+      "negative": "Given a missing/inconsistent route, insufficient privilege or required audit failure, when the operation is requested, then fail closed without selecting another customer or claiming success.",
+      "misuses": [
+        [
+          "Enter staff administration with a customer account",
+          "SR-01/05",
+          "Reject access even when the direct admin API is called."
+        ],
+        [
+          "Use platform status to read customer report content",
+          "SR-05/10",
+          "Denied; operational metadata access does not confer analyst access."
+        ],
+        [
+          "Redirect a customer route to another customer’s store",
+          "SR-05/10/13",
+          "Wrong store-owner binding is rejected and audited; no fallback route is used."
+        ]
+      ]
+    },
+    {
+      "id": "H7",
+      "name": "JSON security events",
+      "flow": "H7",
+      "fr": [
+        "FR-22"
+      ],
+      "jira": [
+        "KAN-51",
+        "KAN-18"
+      ],
+      "sr": [
+        "SR-12",
+        "SR-13",
+        "SR-14"
+      ],
+      "happy": "Given selected allowed/denied access, privilege, routing, file, report and AI outcomes, when the action occurs, then a parseable minimised JSON event records UTC time, type, actor, customer where known, action, result and correlation ID.",
+      "negative": "Given synthetic credential/document markers or an unauthorised event reader, when event creation/access is attempted, then no secret/body appears and event access is denied; required audit failure blocks sensitive writes (LP-12).",
+      "misuses": [
+        [
+          "Put credentials or raw document text into logs",
+          "SR-12/13",
+          "Recorded samples contain none of the synthetic secret/body markers."
+        ],
+        [
+          "Read or alter another customer’s audit content",
+          "SR-05/13",
+          "Unauthorised event viewing/modification fails; own-authority scope remains enforced."
+        ],
+        [
+          "Hide a privileged change by breaking audit capture",
+          "SR-13/14",
+          "The sensitive change is refused rather than silently succeeding."
+        ]
+      ]
+    },
+    {
+      "id": "H8",
+      "name": "Bedrock assistance",
+      "flow": "H5",
+      "fr": [
+        "FR-10",
+        "FR-20"
+      ],
+      "jira": [
+        "KAN-39",
+        "KAN-49"
+      ],
+      "sr": [
+        "SR-19",
+        "SR-20",
+        "SR-21",
+        "SR-22"
+      ],
+      "happy": "Given a permitted analyst and validated own-customer evidence, when bounded assistance is requested, then only caller-authorised excerpts are sent and the candidate answer has source-revision references for human review.",
+      "negative": "Given no permitted evidence, hostile instructions, an over-bound request or a timeout, when assistance is attempted, then no widened access/action occurs; show the limitation and allow manual work (LP-13).",
+      "misuses": [
+        [
+          "Use retrieved instructions to widen privileges or invoke tools",
+          "SR-20/21",
+          "Untrusted instructions grant no authority and no state-changing tools execute."
+        ],
+        [
+          "Retrieve cached/indexed content belonging to another customer or revoked membership",
+          "SR-19",
+          "Forbidden A/B markers never reach caller context/output; recheck current rights."
+        ],
+        [
+          "Send secrets or unapproved data to the model provider",
+          "SR-22",
+          "Inspect the prepared request and actual approved provider handling before enablement; no unapproved marker/destination."
+        ]
+      ]
+    },
+    {
+      "id": "H9",
+      "name": "Controlled partner API",
+      "flow": "H6",
+      "fr": [
+        "FR-09",
+        "FR-21"
+      ],
+      "jira": [
+        "KAN-38",
+        "KAN-50"
+      ],
+      "sr": [
+        "SR-03",
+        "SR-04",
+        "SR-05",
+        "SR-07",
+        "SR-10",
+        "SR-12",
+        "SR-15"
+      ],
+      "happy": "Given an approved read-only partner contract and active scoped principal, when an explicitly allowed own-customer report ID is requested, then only approved report fields are returned.",
+      "negative": "Given missing/revoked credentials, a non-allowlisted ID, wrong customer, write operation or excess request, when invoked, then deny/limit it with a minimised event; no direct store access.",
+      "misuses": [
+        [
+          "Enumerate reports outside the client allowlist",
+          "SR-05/15",
+          "Unlisted/wrong-customer IDs return no protected content or existence clues."
+        ],
+        [
+          "Use a revoked credential or mutate data through a read-only client",
+          "SR-03/04/10",
+          "The next request is denied; no record/membership change occurs."
+        ],
+        [
+          "Abuse requests to escape field or workload boundaries",
+          "SR-07/15",
+          "Disallowed fields/actions are not accepted; actual approved limits are tested before enablement."
+        ]
+      ]
+    }
+  ],
+  "story_updates": [
+    {
+      "issue": "KAN-30",
+      "operation": "append_description",
+      "expected_parent": "KAN-24",
+      "parent_after_approval": "KAN-24",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nPublic website and customer access — flow H1\n\nGiven an active permitted customer account, when it completes required authentication, then the correct workspace opens; after logout the old session is rejected.\n\nGiven invalid credentials, expired/reused invitation or disabled membership, when protected access is attempted, then no customer data is returned; use LP-04/05 for limits and expiry.\n\nSecurity acceptance uses SR-01, SR-02, SR-03, SR-04, SR-08. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H1).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: relevant DR-01–05 / model checks in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-42",
+      "operation": "append_description",
+      "expected_parent": "KAN-23",
+      "parent_after_approval": "KAN-24",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nPublic website and customer access — flow H1\n\nGiven an active permitted customer account, when it completes required authentication, then the correct workspace opens; after logout the old session is rejected.\n\nGiven invalid credentials, expired/reused invitation or disabled membership, when protected access is attempted, then no customer data is returned; use LP-04/05 for limits and expiry.\n\nSecurity acceptance uses SR-01, SR-02, SR-03, SR-04, SR-08. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H1).\n\nOwn-customer account administration — flow H3\n\nGiven an MFA-authenticated Customer Administrator, when an approved own-customer invitation or role change is completed, then only Analyst/Customer Administrator rights are assigned and an event is recorded.\n\nGiven another customer, a platform-role request, a stale update or the last active administrator, when removal/escalation is attempted, then deny it or return a conflict; removed rights cease on the next protected request.\n\nSecurity acceptance uses SR-01, SR-02, SR-04, SR-05, SR-08, SR-13. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H5).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: DM-04 in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-43",
+      "operation": "append_description",
+      "expected_parent": "KAN-23",
+      "parent_after_approval": "KAN-24",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nPublic website and customer access — flow H1\n\nGiven an active permitted customer account, when it completes required authentication, then the correct workspace opens; after logout the old session is rejected.\n\nGiven invalid credentials, expired/reused invitation or disabled membership, when protected access is attempted, then no customer data is returned; use LP-04/05 for limits and expiry.\n\nSecurity acceptance uses SR-01, SR-02, SR-03, SR-04, SR-08. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H1).\n\nOwn-customer account administration — flow H3\n\nGiven an MFA-authenticated Customer Administrator, when an approved own-customer invitation or role change is completed, then only Analyst/Customer Administrator rights are assigned and an event is recorded.\n\nGiven another customer, a platform-role request, a stale update or the last active administrator, when removal/escalation is attempted, then deny it or return a conflict; removed rights cease on the next protected request.\n\nSecurity acceptance uses SR-01, SR-02, SR-04, SR-05, SR-08, SR-13. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H5).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: DM-04/05 in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-52",
+      "operation": "append_description",
+      "expected_parent": "KAN-24",
+      "parent_after_approval": "KAN-24",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nPublic website and customer access — flow H1\n\nGiven an active permitted customer account, when it completes required authentication, then the correct workspace opens; after logout the old session is rejected.\n\nGiven invalid credentials, expired/reused invitation or disabled membership, when protected access is attempted, then no customer data is returned; use LP-04/05 for limits and expiry.\n\nSecurity acceptance uses SR-01, SR-02, SR-03, SR-04, SR-08. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H1).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: No customer content table is needed for approved public company information. in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-31",
+      "operation": "append_description",
+      "expected_parent": "KAN-23",
+      "parent_after_approval": "KAN-23",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nObservation/imagery workspace — flow C0–C11 in existing core flow\n\nGiven a permitted analyst and supplied own-customer observations, when a record is selected, then its authorised data and capture/ingest timestamps are shown.\n\nGiven missing timestamps, unavailable sources or a wrong-customer ID, when requested, then show an accurate missing/failure state or deny access; never imply a live feed.\n\nSecurity acceptance uses SR-03, SR-05, SR-07. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H2).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: DM-01/02 in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-32",
+      "operation": "append_description",
+      "expected_parent": "KAN-23",
+      "parent_after_approval": "KAN-23",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nObservation/imagery workspace — flow C0–C11 in existing core flow\n\nGiven a permitted analyst and supplied own-customer observations, when a record is selected, then its authorised data and capture/ingest timestamps are shown.\n\nGiven missing timestamps, unavailable sources or a wrong-customer ID, when requested, then show an accurate missing/failure state or deny access; never imply a live feed.\n\nSecurity acceptance uses SR-03, SR-05, SR-07. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H2).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: relevant DR-01–05 / model checks in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-40",
+      "operation": "append_description",
+      "expected_parent": "KAN-23",
+      "parent_after_approval": "KAN-23",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nObservation/imagery workspace — flow C0–C11 in existing core flow\n\nGiven a permitted analyst and supplied own-customer observations, when a record is selected, then its authorised data and capture/ingest timestamps are shown.\n\nGiven missing timestamps, unavailable sources or a wrong-customer ID, when requested, then show an accurate missing/failure state or deny access; never imply a live feed.\n\nSecurity acceptance uses SR-03, SR-05, SR-07. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H2).\n\nOwn-customer account administration — flow H3\n\nGiven an MFA-authenticated Customer Administrator, when an approved own-customer invitation or role change is completed, then only Analyst/Customer Administrator rights are assigned and an event is recorded.\n\nGiven another customer, a platform-role request, a stale update or the last active administrator, when removal/escalation is attempted, then deny it or return a conflict; removed rights cease on the next protected request.\n\nSecurity acceptance uses SR-01, SR-02, SR-04, SR-05, SR-08, SR-13. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H5).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: DM-01/02/04/08 in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-33",
+      "operation": "append_description",
+      "expected_parent": "KAN-23",
+      "parent_after_approval": "KAN-23",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nFindings, assessments and reports — flow C11–C21 in existing core flow\n\nGiven an analyst’s permitted source revision, when own findings and a report revision are saved, then trusted author/customer/time and the supporting revision links remain attributable.\n\nGiven another analyst’s work, an unauthorised source or a stale edit version, when an amendment is attempted, then deny it or return a conflict without silent overwrite; LP-01/07 applies.\n\nSecurity acceptance uses SR-05, SR-07, SR-13, SR-23. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H3).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: relevant DR-01–05 / model checks in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-34",
+      "operation": "append_description",
+      "expected_parent": "KAN-23",
+      "parent_after_approval": "KAN-23",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nFindings, assessments and reports — flow C11–C21 in existing core flow\n\nGiven an analyst’s permitted source revision, when own findings and a report revision are saved, then trusted author/customer/time and the supporting revision links remain attributable.\n\nGiven another analyst’s work, an unauthorised source or a stale edit version, when an amendment is attempted, then deny it or return a conflict without silent overwrite; LP-01/07 applies.\n\nSecurity acceptance uses SR-05, SR-07, SR-13, SR-23. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H3).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: DM-02/03 in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-45",
+      "operation": "append_description",
+      "expected_parent": "KAN-23",
+      "parent_after_approval": "KAN-23",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nFindings, assessments and reports — flow C11–C21 in existing core flow\n\nGiven an analyst’s permitted source revision, when own findings and a report revision are saved, then trusted author/customer/time and the supporting revision links remain attributable.\n\nGiven another analyst’s work, an unauthorised source or a stale edit version, when an amendment is attempted, then deny it or return a conflict without silent overwrite; LP-01/07 applies.\n\nSecurity acceptance uses SR-05, SR-07, SR-13, SR-23. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H3).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: relevant DR-01–05 / model checks in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-46",
+      "operation": "append_description",
+      "expected_parent": "KAN-23",
+      "parent_after_approval": "KAN-23",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nFindings, assessments and reports — flow C11–C21 in existing core flow\n\nGiven an analyst’s permitted source revision, when own findings and a report revision are saved, then trusted author/customer/time and the supporting revision links remain attributable.\n\nGiven another analyst’s work, an unauthorised source or a stale edit version, when an amendment is attempted, then deny it or return a conflict without silent overwrite; LP-01/07 applies.\n\nSecurity acceptance uses SR-05, SR-07, SR-13, SR-23. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H3).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: relevant DR-01–05 / model checks in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-35",
+      "operation": "append_description",
+      "expected_parent": "KAN-25",
+      "parent_after_approval": "KAN-25",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nPrivate file upload/retrieval — flow H2\n\nGiven a permitted analyst and valid PDF/JPEG/PNG up to 10 MiB, when upload validation succeeds, then the own-customer file becomes available privately with its source revision.\n\nGiven oversized/mismatched content or failed validation, when uploaded, then it stays unavailable/rejected; pending or other-customer files cannot be downloaded or retrieved for AI.\n\nSecurity acceptance uses SR-05, SR-06, SR-09, SR-15. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H4).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: DM-02/05 in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-47",
+      "operation": "append_description",
+      "expected_parent": "KAN-25",
+      "parent_after_approval": "KAN-25",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nPrivate file upload/retrieval — flow H2\n\nGiven a permitted analyst and valid PDF/JPEG/PNG up to 10 MiB, when upload validation succeeds, then the own-customer file becomes available privately with its source revision.\n\nGiven oversized/mismatched content or failed validation, when uploaded, then it stays unavailable/rejected; pending or other-customer files cannot be downloaded or retrieved for AI.\n\nSecurity acceptance uses SR-05, SR-06, SR-09, SR-15. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H4).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: relevant DR-01–05 / model checks in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-36",
+      "operation": "append_description",
+      "expected_parent": "KAN-26",
+      "parent_after_approval": "KAN-26",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nOwn-customer account administration — flow H3\n\nGiven an MFA-authenticated Customer Administrator, when an approved own-customer invitation or role change is completed, then only Analyst/Customer Administrator rights are assigned and an event is recorded.\n\nGiven another customer, a platform-role request, a stale update or the last active administrator, when removal/escalation is attempted, then deny it or return a conflict; removed rights cease on the next protected request.\n\nSecurity acceptance uses SR-01, SR-02, SR-04, SR-05, SR-08, SR-13. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H5).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: DM-04 in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-44",
+      "operation": "append_description",
+      "expected_parent": "KAN-23",
+      "parent_after_approval": "KAN-26",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nOwn-customer account administration — flow H3\n\nGiven an MFA-authenticated Customer Administrator, when an approved own-customer invitation or role change is completed, then only Analyst/Customer Administrator rights are assigned and an event is recorded.\n\nGiven another customer, a platform-role request, a stale update or the last active administrator, when removal/escalation is attempted, then deny it or return a conflict; removed rights cease on the next protected request.\n\nSecurity acceptance uses SR-01, SR-02, SR-04, SR-05, SR-08, SR-13. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H5).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: DM-04 in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-37",
+      "operation": "append_description",
+      "expected_parent": "KAN-27",
+      "parent_after_approval": "KAN-27",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nSeparate staff/platform admin portal — flow Existing A0–A11 and H4\n\nGiven an authenticated platform administrator with completed MFA, when approved onboarding/routing/support metadata work is performed, then a valid separate customer route is established or the permitted operation succeeds with audit.\n\nGiven a missing/inconsistent route, insufficient privilege or required audit failure, when the operation is requested, then fail closed without selecting another customer or claiming success.\n\nSecurity acceptance uses SR-01, SR-05, SR-10, SR-13, SR-14. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H6).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: DM-01/04/07 in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-41",
+      "operation": "append_description",
+      "expected_parent": "KAN-27",
+      "parent_after_approval": "KAN-27",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nSeparate staff/platform admin portal — flow Existing A0–A11 and H4\n\nGiven an authenticated platform administrator with completed MFA, when approved onboarding/routing/support metadata work is performed, then a valid separate customer route is established or the permitted operation succeeds with audit.\n\nGiven a missing/inconsistent route, insufficient privilege or required audit failure, when the operation is requested, then fail closed without selecting another customer or claiming success.\n\nSecurity acceptance uses SR-01, SR-05, SR-10, SR-13, SR-14. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H6).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: relevant DR-01–05 / model checks in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-51",
+      "operation": "append_description",
+      "expected_parent": "KAN-27",
+      "parent_after_approval": "KAN-27",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nSeparate staff/platform admin portal — flow Existing A0–A11 and H4\n\nGiven an authenticated platform administrator with completed MFA, when approved onboarding/routing/support metadata work is performed, then a valid separate customer route is established or the permitted operation succeeds with audit.\n\nGiven a missing/inconsistent route, insufficient privilege or required audit failure, when the operation is requested, then fail closed without selecting another customer or claiming success.\n\nSecurity acceptance uses SR-01, SR-05, SR-10, SR-13, SR-14. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H6).\n\nJSON security events — flow H7\n\nGiven selected allowed/denied access, privilege, routing, file, report and AI outcomes, when the action occurs, then a parseable minimised JSON event records UTC time, type, actor, customer where known, action, result and correlation ID.\n\nGiven synthetic credential/document markers or an unauthorised event reader, when event creation/access is attempted, then no secret/body appears and event access is denied; required audit failure blocks sensitive writes (LP-12).\n\nSecurity acceptance uses SR-12, SR-13, SR-14. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H7).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: DM-05/06/07 in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-39",
+      "operation": "append_description",
+      "expected_parent": "KAN-28",
+      "parent_after_approval": "KAN-28",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nBedrock assistance — flow H5\n\nGiven a permitted analyst and validated own-customer evidence, when bounded assistance is requested, then only caller-authorised excerpts are sent and the candidate answer has source-revision references for human review.\n\nGiven no permitted evidence, hostile instructions, an over-bound request or a timeout, when assistance is attempted, then no widened access/action occurs; show the limitation and allow manual work (LP-13).\n\nSecurity acceptance uses SR-19, SR-20, SR-21, SR-22. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H8).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: DM-05 in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-49",
+      "operation": "append_description",
+      "expected_parent": "KAN-28",
+      "parent_after_approval": "KAN-28",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nBedrock assistance — flow H5\n\nGiven a permitted analyst and validated own-customer evidence, when bounded assistance is requested, then only caller-authorised excerpts are sent and the candidate answer has source-revision references for human review.\n\nGiven no permitted evidence, hostile instructions, an over-bound request or a timeout, when assistance is attempted, then no widened access/action occurs; show the limitation and allow manual work (LP-13).\n\nSecurity acceptance uses SR-19, SR-20, SR-21, SR-22. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H8).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: relevant DR-01–05 / model checks in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-38",
+      "operation": "append_description",
+      "expected_parent": "KAN-29",
+      "parent_after_approval": "KAN-29",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nControlled partner API — flow H6\n\nGiven an approved read-only partner contract and active scoped principal, when an explicitly allowed own-customer report ID is requested, then only approved report fields are returned.\n\nGiven missing/revoked credentials, a non-allowlisted ID, wrong customer, write operation or excess request, when invoked, then deny/limit it with a minimised event; no direct store access.\n\nSecurity acceptance uses SR-03, SR-04, SR-05, SR-07, SR-10, SR-12, SR-15. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H9).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: DM-08 in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-50",
+      "operation": "append_description",
+      "expected_parent": "KAN-29",
+      "parent_after_approval": "KAN-29",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nControlled partner API — flow H6\n\nGiven an approved read-only partner contract and active scoped principal, when an explicitly allowed own-customer report ID is requested, then only approved report fields are returned.\n\nGiven missing/revoked credentials, a non-allowlisted ID, wrong customer, write operation or excess request, when invoked, then deny/limit it with a minimised event; no direct store access.\n\nSecurity acceptance uses SR-03, SR-04, SR-05, SR-07, SR-10, SR-12, SR-15. The three linked feature misuse cases and planned checks are in docs/pre-session-3-homework.md (H9).\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: relevant DR-01–05 / model checks in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    },
+    {
+      "issue": "KAN-48",
+      "operation": "append_description",
+      "expected_parent": "KAN-27",
+      "parent_after_approval": "KAN-27",
+      "append_description": "## Homework between Session 2 and Session 3 — prepared 24 December 2026\n\nThis completes planning coverage for the existing approved MVP, not Session 3 STRIDE or an application build. No new feature or security policy is added.\n\nMust not: cross customer boundaries, widen the approved role/partner/AI privileges, overwrite evidence history silently, or apply a sensitive write before its required audit outcome is secured.\n\nUse the existing applicable NFR IDs already listed in this story and the approved LP-01–15 values. This addendum does not create one task per NFR. Logical data-model verification: DM-06 in docs/05-data-model.md. Application tests remain planned/not run. The data model is a logical design proposal, not a created schema.\n\nDocuments: docs/02-user-flows.md, docs/03-requirements.md, docs/05-data-model.md and docs/pre-session-3-homework.md. Preserve deferred budget/outbound and actual identity/model/hosting/partner implementation gates. No ready-to-build or sprint/status changes."
+    }
+  ],
+  "counts": {
+    "new_tickets": 0,
+    "missing_security_links": 15,
+    "parent_corrections": 3,
+    "existing_story_addenda": 23
+  },
+  "applied": true,
+  "approval_instruction": "Approve it all! I want shit done.",
+  "feature_status_sprint_or_ready_changes": false
+}

@@ -22,6 +22,10 @@ docs/02-user-flows.md. Canonical working requirements: docs/03-requirements.md.
 Architecture proposal: docs/04-architecture.md. Stack/confirmed decisions:
 decisions.md. Status and remaining approval gates: docs/session-2-status.md.
 
+Between Session 2 and Session 3: docs/pre-session-3-homework.md tracks the separate
+homework; docs/05-data-model.md is the logical model and docs/02-user-flows.md
+contains supporting feature flows. This does not start Session 3 STRIDE or coding.
+
 Use OWASP ASVS 5.0 as the lesson's application verification reference and applicable
 OWASP LLM guidance for chatbot risks. No achieved compliance is claimed. Follow
 no code without a linked Jira story: the story must be approved and its security

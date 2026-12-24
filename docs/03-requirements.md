@@ -188,3 +188,20 @@ not turn planned tests into passing results or approve production service promis
 Every requirement's Jira cell now uses actual created or reused keys. FR stories
 are KAN-30–52, MVP epics KAN-23–29, and security tasks KAN-16–22; all 66 approved
 security/story links were created. No ready-to-build labels or sprint changes.
+
+## Between-session homework design references
+
+After Session 2, the authorised homework adds missing supporting feature flows in
+[02-user-flows.md](02-user-flows.md), the logical [05-data-model.md](05-data-model.md)
+and the coverage/misuse-case record [pre-session-3-homework.md](pre-session-3-homework.md).
+These reuse the same 75 requirements, approved LP-01–15 and existing Jira records;
+no new requirement IDs or product features are introduced. The founder-approved homework data model is an
+Architect design extension for DR-01–05, with Security Engineer ownership,
+provenance and lifecycle checks; it is not an implemented schema or Session 3 STRIDE.
+
+## Founder risk-appetite approval — 24 December 2026
+
+Do not release with known cross-customer access paths, exposed credentials or
+untested privileged access; founder confirmation of acceptable residual risks is
+required before release. This supersedes the earlier proposal-only appetite record;
+it is not evidence that any listed application control is implemented or tested.
