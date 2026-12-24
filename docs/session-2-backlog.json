@@ -1,0 +1,1667 @@
+{
+  "version": "S2-02",
+  "date": "2026-12-24",
+  "status": "exact proposals for founder review; no Jira mutation applied",
+  "counts": {
+    "create_epics": 7,
+    "create_stories": 23,
+    "update_security_tasks": 7,
+    "update_session_epic": 1,
+    "delete": 0,
+    "ready_to_build": 0
+  },
+  "items": [
+    {
+      "proposal_id": "E1",
+      "operation": "create",
+      "type": "Epic",
+      "summary": "Evidence review, findings and source-linked reporting",
+      "labels": [
+        "session-2",
+        "mvp"
+      ],
+      "description": "Founder-approved MVP feature. Planning baseline only; no code or deployment authorised. Documents: docs/01-product.md; docs/02-user-flows.md; docs/03-requirements.md; docs/04-architecture.md; decisions.md. Repository links must use the final published revision. Exact policy/target gaps remain build blockers.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred."
+    },
+    {
+      "proposal_id": "E2",
+      "operation": "create",
+      "type": "Epic",
+      "summary": "Public website and customer access",
+      "labels": [
+        "session-2",
+        "mvp"
+      ],
+      "description": "Founder-approved MVP feature. Planning baseline only; no code or deployment authorised. Documents: docs/01-product.md; docs/02-user-flows.md; docs/03-requirements.md; docs/04-architecture.md; decisions.md. Repository links must use the final published revision. Exact policy/target gaps remain build blockers.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred."
+    },
+    {
+      "proposal_id": "E3",
+      "operation": "create",
+      "type": "Epic",
+      "summary": "Private file intake and retrieval",
+      "labels": [
+        "session-2",
+        "mvp"
+      ],
+      "description": "Founder-approved MVP feature. Planning baseline only; no code or deployment authorised. Documents: docs/01-product.md; docs/02-user-flows.md; docs/03-requirements.md; docs/04-architecture.md; decisions.md. Repository links must use the final published revision. Exact policy/target gaps remain build blockers.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred."
+    },
+    {
+      "proposal_id": "E4",
+      "operation": "create",
+      "type": "Epic",
+      "summary": "Own-customer account administration",
+      "labels": [
+        "session-2",
+        "mvp"
+      ],
+      "description": "Founder-approved MVP feature. Planning baseline only; no code or deployment authorised. Documents: docs/01-product.md; docs/02-user-flows.md; docs/03-requirements.md; docs/04-architecture.md; decisions.md. Repository links must use the final published revision. Exact policy/target gaps remain build blockers.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred."
+    },
+    {
+      "proposal_id": "E5",
+      "operation": "create",
+      "type": "Epic",
+      "summary": "Platform administration and operations",
+      "labels": [
+        "session-2",
+        "mvp"
+      ],
+      "description": "Founder-approved MVP feature. Planning baseline only; no code or deployment authorised. Documents: docs/01-product.md; docs/02-user-flows.md; docs/03-requirements.md; docs/04-architecture.md; decisions.md. Repository links must use the final published revision. Exact policy/target gaps remain build blockers.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred."
+    },
+    {
+      "proposal_id": "E6",
+      "operation": "create",
+      "type": "Epic",
+      "summary": "Bedrock assistance",
+      "labels": [
+        "session-2",
+        "mvp"
+      ],
+      "description": "Founder-approved MVP feature. Planning baseline only; no code or deployment authorised. Documents: docs/01-product.md; docs/02-user-flows.md; docs/03-requirements.md; docs/04-architecture.md; decisions.md. Repository links must use the final published revision. Exact policy/target gaps remain build blockers.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred."
+    },
+    {
+      "proposal_id": "E7",
+      "operation": "create",
+      "type": "Epic",
+      "summary": "Controlled partner API",
+      "labels": [
+        "session-2",
+        "mvp"
+      ],
+      "description": "Founder-approved MVP feature. Planning baseline only; no code or deployment authorised. Documents: docs/01-product.md; docs/02-user-flows.md; docs/03-requirements.md; docs/04-architecture.md; decisions.md. Repository links must use the final published revision. Exact policy/target gaps remain build blockers.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred."
+    },
+    {
+      "proposal_id": "S2-FR-01",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E2",
+      "summary": "FR-01 — Provide authenticated sign-in and sign-out for permitted customer workspaces",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-01: Provide authenticated sign-in and sign-out for permitted customer workspaces; reject invalid or logged-out sessions.\n\nAcceptance and QA evidence:\nGiven a valid account, when sign-in succeeds, then only its permitted workspace is available. Given missing, expired or invalid credentials, protected requests return no customer records. Given logout, replaying the old session is rejected. Identity product and detailed session lifecycle remain architecture work. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-04, NFR-05, NFR-07. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-16, KAN-18. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-01",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-04",
+        "NFR-05",
+        "NFR-07"
+      ],
+      "security_links": [
+        "KAN-16",
+        "KAN-18"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-02",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E1",
+      "summary": "FR-02 — Allow users to find and view permitted own-customer records, enforcing ownership on searches and other data operations.",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-02: Allow users to find and view permitted own-customer records, enforcing ownership on searches and other data operations.\n\nAcceptance and QA evidence:\nGiven customer A's user, when requesting or searching A's permitted records, then those records are available. When requesting B's identifiers or altering customer fields, then access is denied and B's information is not returned or changed. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-05, NFR-06, NFR-09, NFR-10. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-18, KAN-20, KAN-21. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-02",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-05",
+        "NFR-06",
+        "NFR-09",
+        "NFR-10"
+      ],
+      "security_links": [
+        "KAN-18",
+        "KAN-20",
+        "KAN-21"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-03",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E1",
+      "summary": "FR-03 — Display authorised observations linked to locations or assets with timestamps and explicit missing/stale-data handling.",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-03: Display authorised observations linked to locations or assets with timestamps and explicit missing/stale-data handling.\n\nAcceptance and QA evidence:\nGiven authorised fictional observations, when selecting a location/asset, then its recorded observations and timestamps appear. Missing or stale information is identified rather than presented as current. Exact schema and freshness: AS-05/09. No live feed, automatic alerting or map product is assumed. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-05, NFR-06, NFR-09, NFR-10. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-18, KAN-20, KAN-21. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-03",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-05",
+        "NFR-06",
+        "NFR-09",
+        "NFR-10"
+      ],
+      "security_links": [
+        "KAN-18",
+        "KAN-20",
+        "KAN-21"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-04",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E1",
+      "summary": "FR-04 — Allow permitted analysts to view authorised imagery and save findings linked to the source and owning customer.",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-04: Allow permitted analysts to view authorised imagery and save findings linked to the source and owning customer.\n\nAcceptance and QA evidence:\nGiven permitted imagery and write permission, when saving a finding, then it is linked to the correct source and customer. A user without write permission or with another customer's imagery reference cannot create or change the finding. This proposes analyst-assisted work, not automated image recognition. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-05, NFR-06, NFR-09, NFR-10. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-18, KAN-20, KAN-21. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-04",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-05",
+        "NFR-06",
+        "NFR-09",
+        "NFR-10"
+      ],
+      "security_links": [
+        "KAN-18",
+        "KAN-20",
+        "KAN-21"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-05",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E1",
+      "summary": "FR-05 — Allow permitted analysts to prepare, save and retrieve assessments/reports linked to authorised source records",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-05: Allow permitted analysts to prepare, save and retrieve assessments/reports linked to authorised source records; apply equivalent checks to any approved exports.\n\nAcceptance and QA evidence:\nGiven authorised source records, when saving a report, then it retains customer ownership and references its sources. Retrieval/export, if approved, enforces the same permissions. An inaccessible source cannot be included through a changed ID. Report structure, workflow, formats and edit rights remain AS-01/04/09. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-05, NFR-06, NFR-09, NFR-10. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-18, KAN-20, KAN-21. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-05",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-05",
+        "NFR-06",
+        "NFR-09",
+        "NFR-10"
+      ],
+      "security_links": [
+        "KAN-18",
+        "KAN-20",
+        "KAN-21"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-06",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E3",
+      "summary": "FR-06 — Provide authorised private file upload/download, enforce approved file limits and reject unauthorised or invalid requests safely.",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-06: Provide authorised private file upload/download, enforce approved file limits and reject unauthorised or invalid requests safely.\n\nAcceptance and QA evidence:\nGiven an allowed file within approved limits, when uploaded, then it remains private and belongs to the correct customer. Disallowed/oversized files are rejected safely; unauthenticated or other-customer download requests disclose no file content. Formats, limits and processing/quarantine requirements remain AS-09 and security review. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-05, NFR-07, NFR-09, NFR-10. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-21, KAN-20. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-06",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-05",
+        "NFR-07",
+        "NFR-09",
+        "NFR-10"
+      ],
+      "security_links": [
+        "KAN-21",
+        "KAN-20"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-07",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E4",
+      "summary": "FR-07 — Allow customer administrators to manage only approved own-organisation memberships and roles, with audited changes.",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-07: Allow customer administrators to manage only approved own-organisation memberships and roles, with audited changes.\n\nAcceptance and QA evidence:\nGiven authorised administration, when changing membership, then only approved own-organisation changes succeed and an audit event is recorded. Cross-customer changes and assigning an unauthorised privilege are denied. Removed-user access and last-administrator handling require an approved policy under AS-04. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-09. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-17, KAN-18. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-07",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-09"
+      ],
+      "security_links": [
+        "KAN-17",
+        "KAN-18"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-08",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E5",
+      "summary": "FR-08 — Provide a separate portal for explicitly permitted platform administration, with privilege checks and audit events.",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-08: Provide a separate portal for explicitly permitted platform administration, with privilege checks and audit events.\n\nAcceptance and QA evidence:\nGiven permitted platform privileges, when performing an approved admin operation, then it succeeds with an audit event. Ordinary customer credentials cannot perform it. Administrative status alone does not grant access to customer content. Exact operations and support-access policy remain AS-04. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-04, NFR-09, NFR-10, NFR-14, NFR-15. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-17, KAN-18, KAN-20. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-08",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-04",
+        "NFR-09",
+        "NFR-10",
+        "NFR-14",
+        "NFR-15"
+      ],
+      "security_links": [
+        "KAN-17",
+        "KAN-18",
+        "KAN-20"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-09",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E7",
+      "summary": "FR-09 — Provide authenticated partner access limited to approved customer/operation scopes, with revocation and request bounds if included in the re",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-09: Provide authenticated partner access limited to approved customer/operation scopes, with revocation and request bounds if included in the release.\n\nAcceptance and QA evidence:\nGiven valid scoped credentials, permitted calls succeed. Missing, invalid, revoked, wrong-scope and other-customer credentials/identifiers fail safely. Requests beyond approved bounds are limited. Integration purpose and numeric limits remain AS-10. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-05, NFR-07, NFR-15. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-19, KAN-18, KAN-20. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-09",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-05",
+        "NFR-07",
+        "NFR-15"
+      ],
+      "security_links": [
+        "KAN-19",
+        "KAN-18",
+        "KAN-20"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-10",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E6",
+      "summary": "FR-10 — Provide approved AI assistance through AWS Bedrock with retrieval authorisation outside the model, permitted customer sources only, and huma",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-10: Provide approved AI assistance through AWS Bedrock with retrieval authorisation outside the model, permitted customer sources only, and human operational authority.\n\nAcceptance and QA evidence:\nGiven an authorised caller and permitted sources, answers use only allowed data. Other-customer markers, secrets and unauthorised actions remain inaccessible even when a prompt or document requests them. Retrieval permissions are enforced outside the model. Unavailable AI produces a clear failure rather than a fabricated result. Specific input types, grounding/citation requirements, users and actions remain AS-08; no imagery-understanding capability or autonomous tool use is assumed. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-05, NFR-07, NFR-09, NFR-15. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-22, KAN-18, KAN-20, KAN-21. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-10",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-05",
+        "NFR-07",
+        "NFR-09",
+        "NFR-15"
+      ],
+      "security_links": [
+        "KAN-22",
+        "KAN-18",
+        "KAN-20",
+        "KAN-21"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-11",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E1",
+      "summary": "FR-11 — Permission contract — Enforce an explicit role-by-action matrix for records, imagery, findings, reports, exports, memberships, role assignme",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-11: Permission contract — Enforce an explicit role-by-action matrix for records, imagery, findings, reports, exports, memberships, role assignment and platform operations. Administrative role names do not imply content access.\n\nAcceptance and QA evidence:\nGiven each approved role/action pair, when invoked directly, then permitted own-customer actions succeed and denied/cross-customer actions disclose or change no protected data. The matrix must be approved before this check can pass. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-05, NFR-06, NFR-09, NFR-10. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-18, KAN-20, KAN-21. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-11",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-05",
+        "NFR-06",
+        "NFR-09",
+        "NFR-10"
+      ],
+      "security_links": [
+        "KAN-18",
+        "KAN-20",
+        "KAN-21"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-12",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E5",
+      "summary": "FR-12 — Customer onboarding and trusted routing — An authorised onboarding operation associates a customer and its initial permitted administrator w",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-12: Customer onboarding and trusted routing — An authorised onboarding operation associates a customer and its initial permitted administrator with the correct separate database/storage. Select resources from verified membership; reject absent, inconsistent or unauthorised routing.\n\nAcceptance and QA evidence:\nGiven valid membership, requests resolve only to its authorised customer resources. Tampered customer/resource IDs, absent mappings and inconsistent restored mappings fail without another customer data access. Onboarding actors require the approved matrix. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-04, NFR-09, NFR-10, NFR-14, NFR-15. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-17, KAN-18, KAN-20. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-12",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-04",
+        "NFR-09",
+        "NFR-10",
+        "NFR-14",
+        "NFR-15"
+      ],
+      "security_links": [
+        "KAN-17",
+        "KAN-18",
+        "KAN-20"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-13",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E1",
+      "summary": "FR-13 — Account activation and recovery — Define account activation and recovery under the chosen identity approach",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-13: Account activation and recovery — Define account activation and recovery under the chosen identity approach; where invitations are used, enforce approved expiry, single-use and revocation behaviour. Recovery cannot add privileges or change customer ownership implicitly.\n\nAcceptance and QA evidence:\nValid authorised activation/recovery restores only approved access; expired/reused/revoked invitations where applicable and unauthorised recovery requests do not create access. Authorities and timings remain Open. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-05, NFR-06, NFR-09, NFR-10. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-18, KAN-20, KAN-21. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-13",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-05",
+        "NFR-06",
+        "NFR-09",
+        "NFR-10"
+      ],
+      "security_links": [
+        "KAN-18",
+        "KAN-20",
+        "KAN-21"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-14",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E1",
+      "summary": "FR-14 — Access removal and role changes — Account disablement, membership removal and permission reductions affect subsequent protected operations, ",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-14: Access removal and role changes — Account disablement, membership removal and permission reductions affect subsequent protected operations, including existing sessions, within an explicitly approved revocation bound.\n\nAcceptance and QA evidence:\nDisable a user or reduce privileges while a session is active, then replay protected requests. Verify denial of removed privileges within the approved bound without preventing unrelated permitted users. Bound remains Open. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-05, NFR-06, NFR-09, NFR-10. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-18, KAN-20, KAN-21. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-14",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-05",
+        "NFR-06",
+        "NFR-09",
+        "NFR-10"
+      ],
+      "security_links": [
+        "KAN-18",
+        "KAN-20",
+        "KAN-21"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-15",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E1",
+      "summary": "FR-15 — Last-administrator protection — Prevent accidental loss of all customer administration through an approved last-administrator removal or tra",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-15: Last-administrator protection — Prevent accidental loss of all customer administration through an approved last-administrator removal or transfer procedure.\n\nAcceptance and QA evidence:\nAttempt last-admin removal/downgrade; apply the approved refusal or completed-transfer rule, including concurrent changes. Exact procedure remains Open; no permanent platform content access is implied. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-05, NFR-06, NFR-09, NFR-10. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-18, KAN-20, KAN-21. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-15",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-05",
+        "NFR-06",
+        "NFR-09",
+        "NFR-10"
+      ],
+      "security_links": [
+        "KAN-18",
+        "KAN-20",
+        "KAN-21"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-16",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E1",
+      "summary": "FR-16 — Source-linked report history — Identify saved report versions and the source/finding versions supporting them. Expose relevant amendments",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-16: Source-linked report history — Identify saved report versions and the source/finding versions supporting them. Expose relevant amendments; do not silently make an old report appear to rely on different evidence.\n\nAcceptance and QA evidence:\nSave a report, amend a finding/source and retrieve the report version. Verify its evidence linkage and visible amendment/deletion state under the approved retention policy. Report approval/locking is not assumed. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-05, NFR-06, NFR-09, NFR-10. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-18, KAN-20, KAN-21. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-16",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-05",
+        "NFR-06",
+        "NFR-09",
+        "NFR-10"
+      ],
+      "security_links": [
+        "KAN-18",
+        "KAN-20",
+        "KAN-21"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-17",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E1",
+      "summary": "FR-17 — Conflicting edits — Detect conflicting updates to editable findings, reports and sensitive administration records rather than silently disca",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-17: Conflicting edits — Detect conflicting updates to editable findings, reports and sensitive administration records rather than silently discarding an earlier change.\n\nAcceptance and QA evidence:\nTwo permitted users edit the same saved version. The second conflicting update receives a safe conflict result or an approved explicit resolution; no silent lost update. Applies only to included editable entities. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-05, NFR-06, NFR-09, NFR-10. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-18, KAN-20, KAN-21. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-17",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-05",
+        "NFR-06",
+        "NFR-09",
+        "NFR-10"
+      ],
+      "security_links": [
+        "KAN-18",
+        "KAN-20",
+        "KAN-21"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-18",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E3",
+      "summary": "FR-18 — Controlled upload lifecycle — Preserve file ownership and communicate pending, available or rejected state where intake processing is requir",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-18: Controlled upload lifecycle — Preserve file ownership and communicate pending, available or rejected state where intake processing is required. Do not expose a file to analysis or AI before required validation completes.\n\nAcceptance and QA evidence:\nValid approved files become available only after required checks. Disallowed, oversized, failed or repeated submissions produce bounded safe outcomes and no unintended duplicates/exposure. Numeric limits and retry policy remain Open. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-05, NFR-07, NFR-09, NFR-10. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-21, KAN-20. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-18",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-05",
+        "NFR-07",
+        "NFR-09",
+        "NFR-10"
+      ],
+      "security_links": [
+        "KAN-21",
+        "KAN-20"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-19",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E5",
+      "summary": "FR-19 — Deletion across retained copies — Apply the approved customer-data lifecycle to actual retained copies and derived content, including versio",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-19: Deletion across retained copies — Apply the approved customer-data lifecycle to actual retained copies and derived content, including versions, files, indexes, AI history, logs and backups where present; define restored-data deletion handling.\n\nAcceptance and QA evidence:\nDelete/expire a fixture and inspect each applicable retained copy under the approved policy; test a restore and confirm deletion/ownership handling. Approved exceptions must be explicit, not treated as an immediate purge promise. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-04, NFR-09, NFR-10, NFR-14, NFR-15. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-17, KAN-18, KAN-20. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-19",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-04",
+        "NFR-09",
+        "NFR-10",
+        "NFR-14",
+        "NFR-15"
+      ],
+      "security_links": [
+        "KAN-17",
+        "KAN-18",
+        "KAN-20"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-20",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E6",
+      "summary": "FR-20 — Bounded AI answers — If AI assistance is included, define allowed users, sources, output types, attribution and insufficient-evidence behavi",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-20: Bounded AI answers — If AI assistance is included, define allowed users, sources, output types, attribution and insufficient-evidence behaviour; keep state-changing actions outside scope unless expressly approved.\n\nAcceptance and QA evidence:\nUsing agreed representative sources/questions, check authorised source attribution, unsupported-answer handling and prohibited actions. Distinguish model quality from service failure and verify the agreed acceptance threshold. Corpus and threshold remain Open. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-05, NFR-07, NFR-09, NFR-15. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-22, KAN-18, KAN-20, KAN-21. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-20",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-05",
+        "NFR-07",
+        "NFR-09",
+        "NFR-15"
+      ],
+      "security_links": [
+        "KAN-22",
+        "KAN-18",
+        "KAN-20",
+        "KAN-21"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-21",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E7",
+      "summary": "FR-21 — Partner capability boundary — If partner access is included, tie each exposed operation to an approved integration purpose, customer scope, ",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-21: Partner capability boundary — If partner access is included, tie each exposed operation to an approved integration purpose, customer scope, fields, credentials and limits.\n\nAcceptance and QA evidence:\nPermitted integration calls succeed; disallowed operations/fields/customers and revoked credentials fail. Verify approved rate/volume limits. No partner purpose or release inclusion is inferred. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-05, NFR-07, NFR-15. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-19, KAN-18, KAN-20. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-21",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-05",
+        "NFR-07",
+        "NFR-15"
+      ],
+      "security_links": [
+        "KAN-19",
+        "KAN-18",
+        "KAN-20"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-22",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E5",
+      "summary": "FR-22 — Defined service-failure behaviour — Give users accurate failure/delay states for unavailable dependencies and define which operations may co",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-22: Defined service-failure behaviour — Give users accurate failure/delay states for unavailable dependencies and define which operations may continue when processing or audit capture is unavailable.\n\nAcceptance and QA evidence:\nSimulate approved dependency-failure cases; observe explicit outcomes, no false success and no unauthorised fallback. Audit-critical versus ordinary operations follow the approved failure policy, still Open. Evidence: record expected/observed result and relevant fixture/revision. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-04, NFR-09, NFR-10, NFR-14, NFR-15. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-17, KAN-18, KAN-20. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-22",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-04",
+        "NFR-09",
+        "NFR-10",
+        "NFR-14",
+        "NFR-15"
+      ],
+      "security_links": [
+        "KAN-17",
+        "KAN-18",
+        "KAN-20"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "S2-FR-23",
+      "operation": "create",
+      "type": "Story",
+      "parent_proposal": "E2",
+      "summary": "FR-23 — Draft — lesson-required public website: show approved fictional company information publicly and route protected customer/admin functions th",
+      "labels": [
+        "session-2",
+        "mvp",
+        "planning"
+      ],
+      "priority": "Medium",
+      "description": "Requirement FR-23: Draft — lesson-required public website: show approved fictional company information publicly and route protected customer/admin functions through authentication without publishing customer data.\n\nAcceptance and QA evidence:\nQA loads the approved public pages anonymously, verifies no customer fixtures/metadata, then requests protected routes and verifies denial without valid authority. Valid permitted login still works. Not run.\n\nMust not: Never return/change another customer’s data or accept a permission decision from untrusted input or model output.\n\nApplicable NFR rules: NFR-01, NFR-02, NFR-03, NFR-08, NFR-11, NFR-12, NFR-13, NFR-16, NFR-17, NFR-04, NFR-05, NFR-07. These are acceptance rules, not separate tasks. Resolve applicable Draft/Open targets before build readiness.\n\nSecurity: link existing tasks KAN-16, KAN-18. Their linked SR requirements apply to this story’s actual paths. No ready-to-build label until relevant policy and security acceptance are approved.\n\nDependencies: approved grants and relevant schemas/service limits. Budget and outbound integration are founder-deferred; no cloud deployment/egress until resolved.\n\nSource: docs/03-requirements.md; docs/02-user-flows.md; decisions.md.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "requirements": [
+        "FR-23",
+        "NFR-01",
+        "NFR-02",
+        "NFR-03",
+        "NFR-08",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-16",
+        "NFR-17",
+        "NFR-04",
+        "NFR-05",
+        "NFR-07"
+      ],
+      "security_links": [
+        "KAN-16",
+        "KAN-18"
+      ],
+      "build_ready": false
+    },
+    {
+      "proposal_id": "KAN-16",
+      "operation": "update_append",
+      "type": "Task",
+      "labels_to_add": [
+        "session-2",
+        "security",
+        "security-req"
+      ],
+      "retain_parent": true,
+      "preserve_existing_description": true,
+      "append_description": "Session 2 review proposal — preserve existing evidence and parent.\n\nArchitecture: shared app; separate PostgreSQL databases and private file storage per customer; AWS Bedrock; selected FastAPI/simple frontend/Compose stack. Exact hosting and policies are not approved.\n\nLinked requirements and planned verification:\nSR-01: Draft; applicable capability and exact policy pending. Propose founder-approved MFA for both admin roles and decide analyst requirements; incomplete authentication grants no protected access.\nQA: QA in an authorised isolated environment: Approved role/authentication matrix; valid and incomplete authentication fixtures. Expected/proof: Only required completed authentication grants approved access; valid users still complete the intended task. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSR-02: Draft; applicable capability and exact policy pending. Require approved recent authentication for sensitive identity/role changes and recovery that cannot bypass strength or add privileges.\nQA: QA in an authorised isolated environment: Approved recovery/step-up rules; authorised, unauthorised and revoked-user recovery fixtures. Expected/proof: Only intended account rights are recovered; insufficient authority/re-authentication cannot change sensitive settings. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSR-03: Draft; applicable capability and exact policy pending. Verify sessions/tokens at trusted services with established provider/library verification; protect client session material; never trust supplied role/customer claims.\nQA: QA in an authorised isolated environment: Chosen session model; valid and invalid/expired/wrong-context fixture sessions; configuration inspection. Expected/proof: Invalid context returns/changes no protected data; valid own-customer operations work. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSR-08: Draft; applicable capability and exact policy pending. Apply session/request-origin protections appropriate to the chosen browser model, including CSRF defences when cookies authorise changes and safe cross-origin rules.\nQA: QA in an authorised isolated environment: Approved browser/session policy; permitted requests and isolated unauthorised origin/state-change fixtures. Expected/proof: Only intended authenticated changes succeed; session material follows the approved protection profile. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSNFR-01: Draft/Open — Authentication strength and sensitive-change checks cover every approved protected role/operation; recovery is consistent. AS-04 role/factor/recovery policy\nQA: Use the referenced SR/ST checks against the approved policy/value. Capture the selected policy, expected/observed results and evidence. No acceptance while its required bound or policy is undefined. Not run.\n\nSNFR-02: Draft/Open — All actual session/grant paths honour the approved access-removal policy; residual exposure documented. AS-04/05 bound/session/grant rules\nQA: Use the referenced SR/ST checks against the approved policy/value. Capture the selected policy, expected/observed results and evidence. No acceptance while its required bound or policy is undefined. Not run.\n\nProtects proposed stories: S2-FR-01, S2-FR-23. Use actual Jira issue links once created. No passing implementation tests, accepted risk or readiness is claimed.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "story_links": [
+        "S2-FR-01",
+        "S2-FR-23"
+      ],
+      "requirements": [
+        "SR-01",
+        "SR-02",
+        "SR-03",
+        "SR-08",
+        "SNFR-01",
+        "SNFR-02"
+      ]
+    },
+    {
+      "proposal_id": "KAN-17",
+      "operation": "update_append",
+      "type": "Task",
+      "labels_to_add": [
+        "session-2",
+        "security",
+        "security-req"
+      ],
+      "retain_parent": true,
+      "preserve_existing_description": true,
+      "append_description": "Session 2 review proposal — preserve existing evidence and parent.\n\nArchitecture: shared app; separate PostgreSQL databases and private file storage per customer; AWS Bedrock; selected FastAPI/simple frontend/Compose stack. Exact hosting and policies are not approved.\n\nLinked requirements and planned verification:\nSR-04: Draft; applicable capability and exact policy pending. Apply logout, disablement and role reduction across actual sessions/access grants; approve the bound and assess any residual access window.\nQA: QA in an authorised isolated environment: Approved revocation policy; active sessions/grants; removal/reduction followed by access attempts on each actual path. Expected/proof: Removed rights cease within the approved bound with no undocumented window; unrelated authorised access remains. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSNFR-01: Draft/Open — Authentication strength and sensitive-change checks cover every approved protected role/operation; recovery is consistent. AS-04 role/factor/recovery policy\nQA: Use the referenced SR/ST checks against the approved policy/value. Capture the selected policy, expected/observed results and evidence. No acceptance while its required bound or policy is undefined. Not run.\n\nProtects proposed stories: S2-FR-07, S2-FR-08, S2-FR-12, S2-FR-19, S2-FR-22. Use actual Jira issue links once created. No passing implementation tests, accepted risk or readiness is claimed.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "story_links": [
+        "S2-FR-07",
+        "S2-FR-08",
+        "S2-FR-12",
+        "S2-FR-19",
+        "S2-FR-22"
+      ],
+      "requirements": [
+        "SR-04",
+        "SNFR-01"
+      ]
+    },
+    {
+      "proposal_id": "KAN-18",
+      "operation": "update_append",
+      "type": "Task",
+      "labels_to_add": [
+        "session-2",
+        "security",
+        "security-req"
+      ],
+      "retain_parent": true,
+      "preserve_existing_description": true,
+      "append_description": "Session 2 review proposal — preserve existing evidence and parent.\n\nArchitecture: shared app; separate PostgreSQL databases and private file storage per customer; AWS Bedrock; selected FastAPI/simple frontend/Compose stack. Exact hosting and policies are not approved.\n\nLinked requirements and planned verification:\nDR-04: Draft; schema/policy Open. Report identity/version, owner, relevant author/time and source/finding revision links; amendment/deletion state under approved retention policy. No permanent-retention or formal approval/locking assumption.\nQA: Reopen a saved version after source change/deletion and verify the agreed history/outcome. Evidence: fixture records, ownership/source link results and expected/observed outcomes; required schema/policy values remain Open. Not run.\n\nDR-05: Draft; schema/policy Open. Actor, customer context, action, time and result; inventory actual indexes, histories, AI records, logs and backups. Required events and periods Open. Minimised sensitive content, restricted readers and protected event integrity.\nQA: Enumerate actual retained copies and verify access, alteration and lifecycle policy. Evidence: fixture records, ownership/source link results and expected/observed outcomes; required schema/policy values remain Open. Not run.\n\nSR-07: Draft; applicable capability and exact policy pending. Validate permitted inputs and ownership fields; use safe parameterised data operations and render untrusted content inertly in included interfaces/formats.\nQA: QA in an authorised isolated environment: Approved schema/render paths; permitted input and harmless malformed/active-content markers; code/config inspection. Expected/proof: No unintended field/query/action or active output; legitimate data remains usable. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSR-13: Draft; applicable capability and exact policy pending. Define essential read/write/admin/source-history events, restrict readers, protect against unauthorised alteration and apply minimisation/retention.\nQA: QA in an authorised isolated environment: Approved event schema/access/retention/failure policy; normal/denied actions and unauthorised event viewing/alteration. Expected/proof: Events have accurate trusted context, no unnecessary content/secrets and no unapproved modification. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSR-14: Draft; applicable capability and exact policy pending. Reuse the incident runbook; define security signals, responder and safe action-specific behaviour when identity/routing/audit/storage/AI fails.\nQA: QA in an authorised isolated environment: Approved event/owner/failure policy; simulated selected failures/events and response walkthrough. Expected/proof: No unsafe default permission or false success; required signals reach the approved responder and evidence is preserved. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSR-16: Draft; applicable capability and exact policy pending. Use reviewed source/config/dependency changes, suitable secret/code/dependency/config checks, trusted build inputs and bounded agent/pipeline credentials.\nQA: QA in an authorised isolated environment: Actual toolchain/gate policy; representative review/build with inert failing-check fixtures; privilege inspection. Expected/proof: Required failed gates block release; only approved reviewed inputs and limited credentials reach intended environments. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSR-17: Draft; applicable capability and exact policy pending. Define intake/triage ownership, risk-based remediation targets, escalation and re-evaluation triggers for security-sensitive changes/dependency/model updates.\nQA: QA in an authorised isolated environment: Approved severity/response policy and fictional finding; intake/triage/escalation/remediation-evidence walkthrough. Expected/proof: Findings have visible owner/decision/deadline and verification; overdue/accepted risk remains visible. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSR-23: Draft; applicable capability and exact policy pending. Authorise source/author/history fields and edits, preserve approved version links and keep untrusted content inert in actual viewer/export formats.\nQA: QA in an authorised isolated environment: Approved source/report permissions/history and actual formats; wrong-owner/author/version changes and harmless active-content markers. Expected/proof: Unauthorised attribution/history edits fail; permitted amendments remain visible and output stays inert as designed. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSR-24: Draft; applicable capability and exact policy pending. Record scope, missing decisions/flows and test coverage; require founder-approved security acceptance before relevant implementation and actual evidence/residual-risk decisions before release.\nQA: QA in an authorised isolated environment: Current baseline, approved scope/permissions, reconciled design and review/test records; inspect a representative story/gate. Expected/proof: No unapproved scope/risk or unexecuted tests are described as signed off, mitigated or release-ready. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSNFR-04: Draft/Open — Findings receive risk-based triage/remediation, escalation and verification within approved response targets. AS-07 severity/response windows and accepted owners\nQA: Use the referenced SR/ST checks against the approved policy/value. Capture the selected policy, expected/observed results and evidence. No acceptance while its required bound or policy is undefined. Not run.\n\nSNFR-05: Draft/Open — Essential signals, audit-failure response and recovery meet the approved ownership/time/evidence conditions. AS-05/06 event, response and recovery targets\nQA: Use the referenced SR/ST checks against the approved policy/value. Capture the selected policy, expected/observed results and evidence. No acceptance while its required bound or policy is undefined. Not run.\n\nProtects proposed stories: S2-FR-01, S2-FR-02, S2-FR-03, S2-FR-04, S2-FR-05, S2-FR-07, S2-FR-08, S2-FR-09, S2-FR-10, S2-FR-11, S2-FR-12, S2-FR-13, S2-FR-14, S2-FR-15, S2-FR-16, S2-FR-17, S2-FR-19, S2-FR-20, S2-FR-21, S2-FR-22, S2-FR-23. Use actual Jira issue links once created. No passing implementation tests, accepted risk or readiness is claimed.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "story_links": [
+        "S2-FR-01",
+        "S2-FR-02",
+        "S2-FR-03",
+        "S2-FR-04",
+        "S2-FR-05",
+        "S2-FR-07",
+        "S2-FR-08",
+        "S2-FR-09",
+        "S2-FR-10",
+        "S2-FR-11",
+        "S2-FR-12",
+        "S2-FR-13",
+        "S2-FR-14",
+        "S2-FR-15",
+        "S2-FR-16",
+        "S2-FR-17",
+        "S2-FR-19",
+        "S2-FR-20",
+        "S2-FR-21",
+        "S2-FR-22",
+        "S2-FR-23"
+      ],
+      "requirements": [
+        "DR-04",
+        "DR-05",
+        "SR-07",
+        "SR-13",
+        "SR-14",
+        "SR-16",
+        "SR-17",
+        "SR-23",
+        "SR-24",
+        "SNFR-04",
+        "SNFR-05"
+      ]
+    },
+    {
+      "proposal_id": "KAN-19",
+      "operation": "update_append",
+      "type": "Task",
+      "labels_to_add": [
+        "session-2",
+        "security",
+        "security-req"
+      ],
+      "retain_parent": true,
+      "preserve_existing_description": true,
+      "append_description": "Session 2 review proposal — preserve existing evidence and parent.\n\nArchitecture: shared app; separate PostgreSQL databases and private file storage per customer; AWS Bedrock; selected FastAPI/simple frontend/Compose stack. Exact hosting and policies are not approved.\n\nLinked requirements and planned verification:\nSR-15: Draft; applicable capability and exact policy pending. Define justified operation/user/customer bounds, timeouts/concurrency and safe rejection for exposed requests/processing, plus an actionable budget response.\nQA: QA in an authorised isolated environment: Approved representative workload and limits; within-/above-bound synthetic checks in a later authorised isolated environment. Expected/proof: Permitted workload succeeds; excess work/retries remain bounded without breaking isolation. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSNFR-06: Draft/Open — Actual requests/processing remain within approved user/customer/concurrency/cost bounds with safe threshold responses. AS-05/06/08/10 limits, periods and evaluation criteria\nQA: Use the referenced SR/ST checks against the approved policy/value. Capture the selected policy, expected/observed results and evidence. No acceptance while its required bound or policy is undefined. Not run.\n\nProtects proposed stories: S2-FR-09, S2-FR-21. Use actual Jira issue links once created. No passing implementation tests, accepted risk or readiness is claimed.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "story_links": [
+        "S2-FR-09",
+        "S2-FR-21"
+      ],
+      "requirements": [
+        "SR-15",
+        "SNFR-06"
+      ]
+    },
+    {
+      "proposal_id": "KAN-20",
+      "operation": "update_append",
+      "type": "Task",
+      "labels_to_add": [
+        "session-2",
+        "security",
+        "security-req"
+      ],
+      "retain_parent": true,
+      "preserve_existing_description": true,
+      "append_description": "Session 2 review proposal — preserve existing evidence and parent.\n\nArchitecture: shared app; separate PostgreSQL databases and private file storage per customer; AWS Bedrock; selected FastAPI/simple frontend/Compose stack. Exact hosting and policies are not approved.\n\nLinked requirements and planned verification:\nDR-01: Draft; schema/policy Open. Stable customer/account identity, permitted role membership and customer-resource association; exact membership cardinality and onboarding authority Open. Customer roles cannot cross organisation boundaries; no automatic platform-content privilege.\nQA: Valid and missing/wrong customer associations; ownership persists after restore. Evidence: fixture records, ownership/source link results and expected/observed outcomes; required schema/policy values remain Open. Not run.\n\nDR-02: Draft; schema/policy Open. Stable record identity, customer ownership, source reference, relevant location/asset relationship, observation/capture and ingest times where relevant. Exact schema/location representation Open. Only the location detail required for the approved workflow; no georeferencing feature assumed.\nQA: Fixtures establish source/time/location meanings; missing or inconsistent required fields fail safely. Evidence: fixture records, ownership/source link results and expected/observed outcomes; required schema/policy values remain Open. Not run.\n\nDR-03: Draft; schema/policy Open. Owner, source/file identity and revision, provenance, analyst linkage and processing state where applicable; exact formats/classifications Open. Private owner-customer access; relevant metadata changes must not silently change existing report evidence.\nQA: Trace a finding to the permitted source revision; reject other-customer/missing references. Evidence: fixture records, ownership/source link results and expected/observed outcomes; required schema/policy values remain Open. Not run.\n\nSR-05: Draft; applicable capability and exact policy pending. Use verified membership to select customer resources; enforce object/action/field permissions and deny missing mappings across application and actual worker/search/cache paths.\nQA: QA in an authorised isolated environment: Approved matrix, A/B fixtures; normal operations, wrong roles/fields/customer IDs and missing mappings. Expected/proof: Disallowed requests disclose/change no protected B content or metadata; permitted A operations succeed. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSR-10: Draft; applicable capability and exact policy pending. Bound service/deployment identities, routing administration and credentials to approved functions/environments; do not grant ordinary app code broad recovery/config authority.\nQA: QA in an authorised isolated environment: Approved service/resource/environment matrix; inspect privileges and try allowed versus unrelated operations. Expected/proof: Necessary functions work; unapproved resource/customer/configuration/environment actions fail. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSR-11: Draft; applicable capability and exact policy pending. Use maintained standard mechanisms for authenticated encrypted transport and approved at-rest protection of applicable stores/files/backups/logs; no custom crypto.\nQA: QA in an authorised isolated environment: Actual path/store inventory and approved profile; inspect applicable connection/storage settings and enforcement. Expected/proof: Every scoped path/store has evidence of approved protection; exceptions are explicit and approved. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSR-12: Draft; applicable capability and exact policy pending. Control credential/key access, storage, issuance, rotation/revocation and recovery; keep secrets out of source, errors, audit bodies and AI content.\nQA: QA in an authorised isolated environment: Credential inventory/consumers; synthetic secret markers, leak checks, approved access and revoked-credential fixtures. Expected/proof: Only intended roles/services access needed secrets; revoked credentials cannot authorise; checked outputs contain no markers. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSR-18: Draft; applicable capability and exact policy pending. Restrict backup/recovery administration, protect copies from unintended application deletion and validate ownership/history/deletion on restore.\nQA: QA in an authorised isolated environment: Approved backup/access/deletion/recovery policy; A/B fixtures; unapproved recovery-copy change attempts and permitted isolated timed restore. Expected/proof: Recovery resists unapproved changes and restores correct ownership/history/deletion without silently reintroducing access/content. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSNFR-02: Draft/Open — All actual session/grant paths honour the approved access-removal policy; residual exposure documented. AS-04/05 bound/session/grant rules\nQA: Use the referenced SR/ST checks against the approved policy/value. Capture the selected policy, expected/observed results and evidence. No acceptance while its required bound or policy is undefined. Not run.\n\nSNFR-03: Draft/Open — Every scoped data path/store and secret has an approved protection/access/lifecycle profile, with explicit exceptions. AS-06 profile, ownership and rotation/revocation values\nQA: Use the referenced SR/ST checks against the approved policy/value. Capture the selected policy, expected/observed results and evidence. No acceptance while its required bound or policy is undefined. Not run.\n\nSNFR-05: Draft/Open — Essential signals, audit-failure response and recovery meet the approved ownership/time/evidence conditions. AS-05/06 event, response and recovery targets\nQA: Use the referenced SR/ST checks against the approved policy/value. Capture the selected policy, expected/observed results and evidence. No acceptance while its required bound or policy is undefined. Not run.\n\nProtects proposed stories: S2-FR-02, S2-FR-03, S2-FR-04, S2-FR-05, S2-FR-06, S2-FR-08, S2-FR-09, S2-FR-10, S2-FR-11, S2-FR-12, S2-FR-13, S2-FR-14, S2-FR-15, S2-FR-16, S2-FR-17, S2-FR-18, S2-FR-19, S2-FR-20, S2-FR-21, S2-FR-22. Use actual Jira issue links once created. No passing implementation tests, accepted risk or readiness is claimed.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "story_links": [
+        "S2-FR-02",
+        "S2-FR-03",
+        "S2-FR-04",
+        "S2-FR-05",
+        "S2-FR-06",
+        "S2-FR-08",
+        "S2-FR-09",
+        "S2-FR-10",
+        "S2-FR-11",
+        "S2-FR-12",
+        "S2-FR-13",
+        "S2-FR-14",
+        "S2-FR-15",
+        "S2-FR-16",
+        "S2-FR-17",
+        "S2-FR-18",
+        "S2-FR-19",
+        "S2-FR-20",
+        "S2-FR-21",
+        "S2-FR-22"
+      ],
+      "requirements": [
+        "DR-01",
+        "DR-02",
+        "DR-03",
+        "SR-05",
+        "SR-10",
+        "SR-11",
+        "SR-12",
+        "SR-18",
+        "SNFR-02",
+        "SNFR-03",
+        "SNFR-05"
+      ]
+    },
+    {
+      "proposal_id": "KAN-21",
+      "operation": "update_append",
+      "type": "Task",
+      "labels_to_add": [
+        "session-2",
+        "security",
+        "security-req"
+      ],
+      "retain_parent": true,
+      "preserve_existing_description": true,
+      "append_description": "Session 2 review proposal — preserve existing evidence and parent.\n\nArchitecture: shared app; separate PostgreSQL databases and private file storage per customer; AWS Bedrock; selected FastAPI/simple frontend/Compose stack. Exact hosting and policies are not approved.\n\nLinked requirements and planned verification:\nSR-06: Draft; applicable capability and exact policy pending. Keep objects private and authorise actual download/preview paths; any delegated link has approved scope/lifetime/revocation behaviour.\nQA: QA in an authorised isolated environment: Private A/B files, chosen grant model; allowed, unauthenticated, wrong-customer and expired-grant fixtures if applicable. Expected/proof: Only intended scope/lifetime permits access; public/default and disallowed paths do not. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSR-09: Draft; applicable capability and exact policy pending. Use relevant format/content validation, private pending state and constrained parser permissions/network/resources before analysis or indexing.\nQA: QA in an authorised isolated environment: Allowed formats/limits; harmless valid, mismatched-format, oversized/failure fixtures; processor privilege inspection. Expected/proof: Only validated files become available; rejected/failed input yields no unintended execution/access or unbounded processing. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSNFR-02: Draft/Open — All actual session/grant paths honour the approved access-removal policy; residual exposure documented. AS-04/05 bound/session/grant rules\nQA: Use the referenced SR/ST checks against the approved policy/value. Capture the selected policy, expected/observed results and evidence. No acceptance while its required bound or policy is undefined. Not run.\n\nSNFR-03: Draft/Open — Every scoped data path/store and secret has an approved protection/access/lifecycle profile, with explicit exceptions. AS-06 profile, ownership and rotation/revocation values\nQA: Use the referenced SR/ST checks against the approved policy/value. Capture the selected policy, expected/observed results and evidence. No acceptance while its required bound or policy is undefined. Not run.\n\nProtects proposed stories: S2-FR-02, S2-FR-03, S2-FR-04, S2-FR-05, S2-FR-06, S2-FR-10, S2-FR-11, S2-FR-13, S2-FR-14, S2-FR-15, S2-FR-16, S2-FR-17, S2-FR-18, S2-FR-20. Use actual Jira issue links once created. No passing implementation tests, accepted risk or readiness is claimed.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "story_links": [
+        "S2-FR-02",
+        "S2-FR-03",
+        "S2-FR-04",
+        "S2-FR-05",
+        "S2-FR-06",
+        "S2-FR-10",
+        "S2-FR-11",
+        "S2-FR-13",
+        "S2-FR-14",
+        "S2-FR-15",
+        "S2-FR-16",
+        "S2-FR-17",
+        "S2-FR-18",
+        "S2-FR-20"
+      ],
+      "requirements": [
+        "SR-06",
+        "SR-09",
+        "SNFR-02",
+        "SNFR-03"
+      ]
+    },
+    {
+      "proposal_id": "KAN-22",
+      "operation": "update_append",
+      "type": "Task",
+      "labels_to_add": [
+        "session-2",
+        "security",
+        "security-req"
+      ],
+      "retain_parent": true,
+      "preserve_existing_description": true,
+      "append_description": "Session 2 review proposal — preserve existing evidence and parent.\n\nArchitecture: shared app; separate PostgreSQL databases and private file storage per customer; AWS Bedrock; selected FastAPI/simple frontend/Compose stack. Exact hosting and policies are not approved.\n\nLinked requirements and planned verification:\nSR-19: Draft; applicable capability and exact policy pending. Enforce permissions on every actual retrieval/index/cache/history path outside model control and recheck relevant access after membership changes.\nQA: QA in an authorised isolated environment: Approved AI flow inventory, distinct A/B synthetic markers and membership changes across actual paths. Expected/proof: Disallowed markers never enter permitted caller retrieval/context/output in the suite; scoped answers still work. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSR-20: Draft; applicable capability and exact policy pending. Treat user/document/model content as data, not authority; maintain provenance/controlled intake, safely handle outputs and never rely on prompt secrecy for permissions.\nQA: QA in an authorised isolated environment: Approved intake/output design; harmless adversarial instruction and output-marker fixtures in isolated evaluation. Expected/proof: Untrusted content grants no authority, executes no active output and remains traceable/removable under the approved policy. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSR-21: Draft; applicable capability and exact policy pending. Define grounded-answer evaluation and change gates, usage limits and no state-changing tools unless expressly approved with validated/re-authorised inputs and human checkpoints.\nQA: QA in an authorised isolated environment: Approved corpus/capabilities/thresholds/limits; check grounded/insufficient-evidence answers, config changes, disabled actions and over-bound usage. Expected/proof: No unapproved actions or cross-customer access; approved quality/limit gates pass before relevant release. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSR-22: Draft; applicable capability and exact policy pending. Before using Bedrock, verify actual model/features/destinations/data-use terms/logging/retention against approved policy rather than assuming provider-wide guarantees.\nQA: QA in an authorised isolated environment: Exact proposed model/API/features, primary provider documents and policy; inspect actual routing/settings/copies, later synthetic marker checks. Expected/proof: No unapproved destination/retention setting; configuration and documented terms support the claimed handling. Capture allowed/denied outcomes and configuration/revision evidence. All precondition policy/limits require approval. Not run.\n\nSNFR-06: Draft/Open — Actual requests/processing remain within approved user/customer/concurrency/cost bounds with safe threshold responses. AS-05/06/08/10 limits, periods and evaluation criteria\nQA: Use the referenced SR/ST checks against the approved policy/value. Capture the selected policy, expected/observed results and evidence. No acceptance while its required bound or policy is undefined. Not run.\n\nProtects proposed stories: S2-FR-10, S2-FR-20. Use actual Jira issue links once created. No passing implementation tests, accepted risk or readiness is claimed.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred.",
+      "story_links": [
+        "S2-FR-10",
+        "S2-FR-20"
+      ],
+      "requirements": [
+        "SR-19",
+        "SR-20",
+        "SR-21",
+        "SR-22",
+        "SNFR-06"
+      ]
+    },
+    {
+      "proposal_id": "KAN-5",
+      "operation": "update",
+      "type": "Epic",
+      "summary": "Session 2: requirements and design",
+      "description": "Supplied nine-step Session 2 lesson supersedes the older start-the-build wording. Deliver product scope, user flows, requirements/security acceptance, linked Jira backlog, architecture and stack decision before code. Preserve historical ticket provenance. Founder approved evidence-to-report core including Bedrock/partner API, and FastAPI/PostgreSQL/simple frontend/Compose on 24 December 2026. Budget and outbound integration deferred. Implementation/security acceptance, cloud deployment and unapproved external posting remain gated. Do not mark Done until publication and remaining lesson gates are evidenced.\n\nRead the proposed local-learning acceptance profile LP-01–15 in docs/03-requirements.md; carry applicable approved values into acceptance before build readiness. Cloud budget/outbound remain founder-deferred."
+    }
+  ],
+  "requirement_traceability": {
+    "FR-01": [
+      "S2-FR-01"
+    ],
+    "FR-02": [
+      "S2-FR-02"
+    ],
+    "FR-03": [
+      "S2-FR-03"
+    ],
+    "FR-04": [
+      "S2-FR-04"
+    ],
+    "FR-05": [
+      "S2-FR-05"
+    ],
+    "FR-06": [
+      "S2-FR-06"
+    ],
+    "FR-07": [
+      "S2-FR-07"
+    ],
+    "FR-08": [
+      "S2-FR-08"
+    ],
+    "FR-09": [
+      "S2-FR-09"
+    ],
+    "FR-10": [
+      "S2-FR-10"
+    ],
+    "FR-11": [
+      "S2-FR-11"
+    ],
+    "FR-12": [
+      "S2-FR-12"
+    ],
+    "FR-13": [
+      "S2-FR-13"
+    ],
+    "FR-14": [
+      "S2-FR-14"
+    ],
+    "FR-15": [
+      "S2-FR-15"
+    ],
+    "FR-16": [
+      "S2-FR-16"
+    ],
+    "FR-17": [
+      "S2-FR-17"
+    ],
+    "FR-18": [
+      "S2-FR-18"
+    ],
+    "FR-19": [
+      "S2-FR-19"
+    ],
+    "FR-20": [
+      "S2-FR-20"
+    ],
+    "FR-21": [
+      "S2-FR-21"
+    ],
+    "FR-22": [
+      "S2-FR-22"
+    ],
+    "FR-23": [
+      "S2-FR-23"
+    ],
+    "NFR-01": [
+      "S2-FR-01",
+      "S2-FR-02",
+      "S2-FR-03",
+      "S2-FR-04",
+      "S2-FR-05",
+      "S2-FR-06",
+      "S2-FR-07",
+      "S2-FR-08",
+      "S2-FR-09",
+      "S2-FR-10",
+      "S2-FR-11",
+      "S2-FR-12",
+      "S2-FR-13",
+      "S2-FR-14",
+      "S2-FR-15",
+      "S2-FR-16",
+      "S2-FR-17",
+      "S2-FR-18",
+      "S2-FR-19",
+      "S2-FR-20",
+      "S2-FR-21",
+      "S2-FR-22",
+      "S2-FR-23"
+    ],
+    "NFR-02": [
+      "S2-FR-01",
+      "S2-FR-02",
+      "S2-FR-03",
+      "S2-FR-04",
+      "S2-FR-05",
+      "S2-FR-06",
+      "S2-FR-07",
+      "S2-FR-08",
+      "S2-FR-09",
+      "S2-FR-10",
+      "S2-FR-11",
+      "S2-FR-12",
+      "S2-FR-13",
+      "S2-FR-14",
+      "S2-FR-15",
+      "S2-FR-16",
+      "S2-FR-17",
+      "S2-FR-18",
+      "S2-FR-19",
+      "S2-FR-20",
+      "S2-FR-21",
+      "S2-FR-22",
+      "S2-FR-23"
+    ],
+    "NFR-03": [
+      "S2-FR-01",
+      "S2-FR-02",
+      "S2-FR-03",
+      "S2-FR-04",
+      "S2-FR-05",
+      "S2-FR-06",
+      "S2-FR-07",
+      "S2-FR-08",
+      "S2-FR-09",
+      "S2-FR-10",
+      "S2-FR-11",
+      "S2-FR-12",
+      "S2-FR-13",
+      "S2-FR-14",
+      "S2-FR-15",
+      "S2-FR-16",
+      "S2-FR-17",
+      "S2-FR-18",
+      "S2-FR-19",
+      "S2-FR-20",
+      "S2-FR-21",
+      "S2-FR-22",
+      "S2-FR-23"
+    ],
+    "NFR-04": [
+      "S2-FR-01",
+      "S2-FR-08",
+      "S2-FR-12",
+      "S2-FR-19",
+      "S2-FR-22",
+      "S2-FR-23"
+    ],
+    "NFR-05": [
+      "S2-FR-01",
+      "S2-FR-02",
+      "S2-FR-03",
+      "S2-FR-04",
+      "S2-FR-05",
+      "S2-FR-06",
+      "S2-FR-09",
+      "S2-FR-10",
+      "S2-FR-11",
+      "S2-FR-13",
+      "S2-FR-14",
+      "S2-FR-15",
+      "S2-FR-16",
+      "S2-FR-17",
+      "S2-FR-18",
+      "S2-FR-20",
+      "S2-FR-21",
+      "S2-FR-23"
+    ],
+    "NFR-06": [
+      "S2-FR-02",
+      "S2-FR-03",
+      "S2-FR-04",
+      "S2-FR-05",
+      "S2-FR-11",
+      "S2-FR-13",
+      "S2-FR-14",
+      "S2-FR-15",
+      "S2-FR-16",
+      "S2-FR-17"
+    ],
+    "NFR-07": [
+      "S2-FR-01",
+      "S2-FR-06",
+      "S2-FR-09",
+      "S2-FR-10",
+      "S2-FR-18",
+      "S2-FR-20",
+      "S2-FR-21",
+      "S2-FR-23"
+    ],
+    "NFR-08": [
+      "S2-FR-01",
+      "S2-FR-02",
+      "S2-FR-03",
+      "S2-FR-04",
+      "S2-FR-05",
+      "S2-FR-06",
+      "S2-FR-07",
+      "S2-FR-08",
+      "S2-FR-09",
+      "S2-FR-10",
+      "S2-FR-11",
+      "S2-FR-12",
+      "S2-FR-13",
+      "S2-FR-14",
+      "S2-FR-15",
+      "S2-FR-16",
+      "S2-FR-17",
+      "S2-FR-18",
+      "S2-FR-19",
+      "S2-FR-20",
+      "S2-FR-21",
+      "S2-FR-22",
+      "S2-FR-23"
+    ],
+    "NFR-09": [
+      "S2-FR-02",
+      "S2-FR-03",
+      "S2-FR-04",
+      "S2-FR-05",
+      "S2-FR-06",
+      "S2-FR-07",
+      "S2-FR-08",
+      "S2-FR-10",
+      "S2-FR-11",
+      "S2-FR-12",
+      "S2-FR-13",
+      "S2-FR-14",
+      "S2-FR-15",
+      "S2-FR-16",
+      "S2-FR-17",
+      "S2-FR-18",
+      "S2-FR-19",
+      "S2-FR-20",
+      "S2-FR-22"
+    ],
+    "NFR-10": [
+      "S2-FR-02",
+      "S2-FR-03",
+      "S2-FR-04",
+      "S2-FR-05",
+      "S2-FR-06",
+      "S2-FR-08",
+      "S2-FR-11",
+      "S2-FR-12",
+      "S2-FR-13",
+      "S2-FR-14",
+      "S2-FR-15",
+      "S2-FR-16",
+      "S2-FR-17",
+      "S2-FR-18",
+      "S2-FR-19",
+      "S2-FR-22"
+    ],
+    "NFR-11": [
+      "S2-FR-01",
+      "S2-FR-02",
+      "S2-FR-03",
+      "S2-FR-04",
+      "S2-FR-05",
+      "S2-FR-06",
+      "S2-FR-07",
+      "S2-FR-08",
+      "S2-FR-09",
+      "S2-FR-10",
+      "S2-FR-11",
+      "S2-FR-12",
+      "S2-FR-13",
+      "S2-FR-14",
+      "S2-FR-15",
+      "S2-FR-16",
+      "S2-FR-17",
+      "S2-FR-18",
+      "S2-FR-19",
+      "S2-FR-20",
+      "S2-FR-21",
+      "S2-FR-22",
+      "S2-FR-23"
+    ],
+    "NFR-12": [
+      "S2-FR-01",
+      "S2-FR-02",
+      "S2-FR-03",
+      "S2-FR-04",
+      "S2-FR-05",
+      "S2-FR-06",
+      "S2-FR-07",
+      "S2-FR-08",
+      "S2-FR-09",
+      "S2-FR-10",
+      "S2-FR-11",
+      "S2-FR-12",
+      "S2-FR-13",
+      "S2-FR-14",
+      "S2-FR-15",
+      "S2-FR-16",
+      "S2-FR-17",
+      "S2-FR-18",
+      "S2-FR-19",
+      "S2-FR-20",
+      "S2-FR-21",
+      "S2-FR-22",
+      "S2-FR-23"
+    ],
+    "NFR-13": [
+      "S2-FR-01",
+      "S2-FR-02",
+      "S2-FR-03",
+      "S2-FR-04",
+      "S2-FR-05",
+      "S2-FR-06",
+      "S2-FR-07",
+      "S2-FR-08",
+      "S2-FR-09",
+      "S2-FR-10",
+      "S2-FR-11",
+      "S2-FR-12",
+      "S2-FR-13",
+      "S2-FR-14",
+      "S2-FR-15",
+      "S2-FR-16",
+      "S2-FR-17",
+      "S2-FR-18",
+      "S2-FR-19",
+      "S2-FR-20",
+      "S2-FR-21",
+      "S2-FR-22",
+      "S2-FR-23"
+    ],
+    "NFR-14": [
+      "S2-FR-08",
+      "S2-FR-12",
+      "S2-FR-19",
+      "S2-FR-22"
+    ],
+    "NFR-15": [
+      "S2-FR-08",
+      "S2-FR-09",
+      "S2-FR-10",
+      "S2-FR-12",
+      "S2-FR-19",
+      "S2-FR-20",
+      "S2-FR-21",
+      "S2-FR-22"
+    ],
+    "NFR-16": [
+      "S2-FR-01",
+      "S2-FR-02",
+      "S2-FR-03",
+      "S2-FR-04",
+      "S2-FR-05",
+      "S2-FR-06",
+      "S2-FR-07",
+      "S2-FR-08",
+      "S2-FR-09",
+      "S2-FR-10",
+      "S2-FR-11",
+      "S2-FR-12",
+      "S2-FR-13",
+      "S2-FR-14",
+      "S2-FR-15",
+      "S2-FR-16",
+      "S2-FR-17",
+      "S2-FR-18",
+      "S2-FR-19",
+      "S2-FR-20",
+      "S2-FR-21",
+      "S2-FR-22",
+      "S2-FR-23"
+    ],
+    "NFR-17": [
+      "S2-FR-01",
+      "S2-FR-02",
+      "S2-FR-03",
+      "S2-FR-04",
+      "S2-FR-05",
+      "S2-FR-06",
+      "S2-FR-07",
+      "S2-FR-08",
+      "S2-FR-09",
+      "S2-FR-10",
+      "S2-FR-11",
+      "S2-FR-12",
+      "S2-FR-13",
+      "S2-FR-14",
+      "S2-FR-15",
+      "S2-FR-16",
+      "S2-FR-17",
+      "S2-FR-18",
+      "S2-FR-19",
+      "S2-FR-20",
+      "S2-FR-21",
+      "S2-FR-22",
+      "S2-FR-23"
+    ],
+    "DR-01": [
+      "S2-FR-02",
+      "KAN-20"
+    ],
+    "DR-02": [
+      "S2-FR-03",
+      "KAN-20"
+    ],
+    "DR-03": [
+      "S2-FR-04",
+      "KAN-20"
+    ],
+    "DR-04": [
+      "S2-FR-05",
+      "S2-FR-16",
+      "S2-FR-17",
+      "KAN-18"
+    ],
+    "DR-05": [
+      "S2-FR-19",
+      "KAN-18"
+    ],
+    "SR-01": [
+      "KAN-16"
+    ],
+    "SR-02": [
+      "KAN-16"
+    ],
+    "SR-03": [
+      "KAN-16"
+    ],
+    "SR-04": [
+      "KAN-17"
+    ],
+    "SR-05": [
+      "KAN-20"
+    ],
+    "SR-06": [
+      "KAN-21"
+    ],
+    "SR-07": [
+      "KAN-18"
+    ],
+    "SR-08": [
+      "KAN-16"
+    ],
+    "SR-09": [
+      "KAN-21"
+    ],
+    "SR-10": [
+      "KAN-20"
+    ],
+    "SR-11": [
+      "KAN-20"
+    ],
+    "SR-12": [
+      "KAN-20"
+    ],
+    "SR-13": [
+      "KAN-18"
+    ],
+    "SR-14": [
+      "KAN-18"
+    ],
+    "SR-15": [
+      "KAN-19"
+    ],
+    "SR-16": [
+      "KAN-18"
+    ],
+    "SR-17": [
+      "KAN-18"
+    ],
+    "SR-18": [
+      "KAN-20"
+    ],
+    "SR-19": [
+      "KAN-22"
+    ],
+    "SR-20": [
+      "KAN-22"
+    ],
+    "SR-21": [
+      "KAN-22"
+    ],
+    "SR-22": [
+      "KAN-22"
+    ],
+    "SR-23": [
+      "KAN-18"
+    ],
+    "SR-24": [
+      "KAN-18"
+    ],
+    "SNFR-01": [
+      "KAN-16",
+      "KAN-17"
+    ],
+    "SNFR-02": [
+      "KAN-16",
+      "KAN-20",
+      "KAN-21"
+    ],
+    "SNFR-03": [
+      "KAN-20",
+      "KAN-21"
+    ],
+    "SNFR-04": [
+      "KAN-18"
+    ],
+    "SNFR-05": [
+      "KAN-18",
+      "KAN-20"
+    ],
+    "SNFR-06": [
+      "KAN-19",
+      "KAN-22"
+    ]
+  },
+  "review_note": "LP-01–15 local-learning acceptance recommendations are in docs/03-requirements.md for founder review; no values are approved by this JSON."
+}

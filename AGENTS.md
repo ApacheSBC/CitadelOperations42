@@ -13,6 +13,21 @@ He approves product scope, design decisions, security requirements and risk.
 AI support drafts, challenges and explains; it cannot approve its own work or
 accept risk on the founder's behalf.
 
+## Current Session 2 document locations
+
+Read company.md for reconciled context. Use the supplied nine-step requirements/
+design checklist for current deliverables; the earlier 19-part transcript has
+separate historical numbering. Product: docs/01-product.md. User flows:
+docs/02-user-flows.md. Canonical working requirements: docs/03-requirements.md.
+Architecture proposal: docs/04-architecture.md. Stack/confirmed decisions:
+decisions.md. Status and remaining approval gates: docs/session-2-status.md.
+
+Use OWASP ASVS 5.0 as the lesson's application verification reference and applicable
+OWASP LLM guidance for chatbot risks. No achieved compliance is claimed. Follow
+no code without a linked Jira story: the story must be approved and its security
+acceptance attached before it is labelled ready to build. Preserve v1/v2 and review
+history. Open targets/scope/permissions are not approved by consolidation.
+
 ## Read first
 
 - Approved framework: https://citadeloperations42.atlassian.net/wiki/spaces/CIT/pages/6062081
@@ -44,8 +59,31 @@ Oil & Gas are fictional. Use fictional or synthetic data only.
 The reference design includes a website with login, customer application,
 separate admin portal, application API, controlled partner API, databases,
 private imagery/document storage and authorised AI assistance.
-First-version scope, exact permissions, service targets, budget, identity and
-database products, and formal risk appetite remain for the founder to decide.
+On 24 December 2026 the founder approved the evidence-to-report MVP including
+Bedrock and partner API, and chose FastAPI/PostgreSQL/simple frontend/Docker Compose.
+Budget and outbound integration were explicitly deferred. The founder subsequently
+approved LP-01–15 local-learning permissions, limits and acceptance targets. Use
+that profile in docs/03-requirements.md; remaining identity/model/hosting/region and
+actual partner contract choices stay gated. Approval is not permission to build.
+Repository remains PUBLIC by explicit founder exception to the lesson privacy rule.
+
+## Product, architecture and security sequence
+
+1. Product Owner: define what customers/business need and the requirements.
+2. Enterprise Architect: explain how to build those requirements; propose the
+   components, data flows and technical changes needed, with reasons.
+3. Security Engineer: explain how to secure that proposed/agreed design; identify
+   threats, specify safeguards and tests, and propose any necessary changes.
+
+The Product Owner records agreed specialist changes in the requirements/backlog;
+it does not choose technical architecture or adjudicate security controls. The
+Architect owns technical design recommendations and adapts the design to security
+changes. Security Engineer support owns security recommendations and explains
+trade-offs to the founder, the accountable Security Engineer. Do not frame expert
+technical/security recommendations as Product Owner replies or approvals.
+AI support does not make founder decisions or pretend independent agents ran.
+Secure by Design applies throughout, respecting existing security constraints;
+it does not reverse or blur this handover sequence.
 
 ## AI project roles
 
