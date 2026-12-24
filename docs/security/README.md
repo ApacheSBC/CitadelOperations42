@@ -1,6 +1,8 @@
 # Citadel security review records
 
-Revision S3-01 (24 December 2026). Change history: link current production-design security handover; past specialist reviews retained. The next full threat model must use the reviewed [Architecture v2](../architecture/v2/README.md) and [handover](../architecture/v2/traceability-and-handover.md), AI path first. No additional threats or risks have been accepted here.
+Revision S3-02 (24 December 2026). Change history: S3-01 linked Architecture v2; S3-02 adds the new v1 threat model; past reviews retained. The draft uses the reviewed [Architecture v2](../architecture/v2/README.md) with its [handover](../architecture/v2/traceability-and-handover.md). No risk accepted or control marked met.
+
+- Session 3: [Threat model v1 — 24 December 2026](2026-12-24_threat-model_v1.md). Includes flow-by-flow STRIDE, LINDDUN, AI and cloud threats, requirements, tests, risk register, incident playbooks and proposed hand-backs; Chief sign-off outstanding.
 
 - Current security assessment: [security-review-v2.md](security-review-v2.md).
   Recommendations belong to the Security Engineer, not the Product Owner.
