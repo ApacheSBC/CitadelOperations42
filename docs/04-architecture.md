@@ -1,4 +1,4 @@
-# Citadel Operations — proposed company architecture
+# Citadel Operations — company architecture
 
 Fictional company for training purposes. Revision S2-02, 24 December 2026.
 Status: approved logical planning baseline; deployment/implementation not authorised.
@@ -104,5 +104,6 @@ obsolete provider/separation labels. This numbered document is the current
 reviewable Mermaid proposal. It does not claim the old draw.io file or Confluence
 attachment has been changed. Exact deployment, regions, service identities,
 network controls remain Open. Stack 1 (FastAPI/PostgreSQL/simple frontend/Compose)
-is selected; this does not approve any particular hosting service. No full diagram-based threat
-model, rendering verification or passing implementation test is claimed.
+is selected; this does not approve any particular hosting service. The Mermaid architecture rendered successfully on GitHub and was inspected on
+24 December 2026. No full diagram-based threat model or passing implementation
+test is claimed.

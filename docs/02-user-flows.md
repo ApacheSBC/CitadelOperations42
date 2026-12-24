@@ -1,4 +1,4 @@
-# Citadel Operations — candidate core-feature user flows
+# Citadel Operations — core-feature user flows
 
 Fictional company for training purposes. Revision S2-02, 24 December 2026.
 Status: approved planning baseline — core and LP-01–15 permissions; not implemented. Source: 01-product.md,
@@ -6,7 +6,7 @@ Requirements v2 and the Architect/Security Engineer responses. These are design
 flows, not implemented screens. Every protected operation also requires trusted
 customer and action checks; the diagram is not itself access control.
 
-## Customer flow — proposed evidence-to-report workflow
+## Customer flow — approved evidence-to-report workflow
 
 ```mermaid
 flowchart TD
@@ -69,5 +69,5 @@ flowchart TD
 ## Flow review status
 
 Wrong password, denied permission, failed upload, unavailable/ungrounded AI and
-conflicting saves are represented. Core/MVP and the LP-01–15 staff permissions are approved. Mermaid structure is checked separately; no rendered editor/GitHub
-preview or application execution is claimed until actually inspected.
+conflicting saves are represented. Core/MVP and the LP-01–15 staff permissions are approved. Both Mermaid flows were rendered and inspected on GitHub on 24 December 2026.
+This verifies diagram rendering, not application execution or working safeguards.
