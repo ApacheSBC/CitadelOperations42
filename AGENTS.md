@@ -19,7 +19,8 @@ Read company.md for reconciled context. Use the supplied nine-step requirements/
 design checklist for current deliverables; the earlier 19-part transcript has
 separate historical numbering. Product: docs/01-product.md. User flows:
 docs/02-user-flows.md. Canonical working requirements: docs/03-requirements.md.
-Architecture proposal: docs/04-architecture.md. Stack/confirmed decisions:
+Logical HLD: docs/04-architecture.md; logical DFD:
+docs/architecture/data-flow-diagram.md. Stack/confirmed decisions:
 decisions.md. Status and remaining approval gates: docs/session-2-status.md.
 
 Between Session 2 and Session 3: docs/pre-session-3-homework.md tracks the separate
@@ -39,7 +40,8 @@ history. Open targets/scope/permissions are not approved by consolidation.
 - Decisions log: https://citadeloperations42.atlassian.net/wiki/spaces/CIT/pages/491555
 - Jira project: KAN (Citadel Base), https://citadeloperations42.atlassian.net/jira/software/projects/KAN/boards/2
 - Repository: https://github.com/ApacheSBC/CitadelOperations42
-- Existing README.md and docs/architecture.drawio and docs/org-chart.drawio.
+- Existing README.md, docs/04-architecture.md, docs/architecture/data-flow-diagram.md
+  and docs/org-chart.drawio. Superseded architecture is in docs/superseded/.
 
 Read relevant source records before asking the founder to repeat information.
 If access fails, identify the specific limitation; do not infer missing work.

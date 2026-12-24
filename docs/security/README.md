@@ -18,5 +18,6 @@ changes. Architect integrates design changes; Product Owner records agreed effec
 The founder remains the accountable Security Engineer and human decision-maker.
 
 These are planning/review records, not implemented safeguards or passing tests.
-V1/v2 requirements are unchanged by this role correction. GitHub publication and
-final approval remain pending; a saved document is not release sign-off.
+V1/v2 requirements are unchanged by this role correction. Current planning
+records were published through merged PR #4; implementation, control verification
+and release sign-off remain pending.

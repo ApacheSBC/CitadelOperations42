@@ -231,7 +231,8 @@ three existing story parents and appended homework/model acceptance references
 to the 23 existing stories. Existing requirements, original links, descriptions
 and labels are retained. Completed planning/setup records KAN-5/6/10/11/13 are
 Done following founder approval; unbuilt feature stories stay open. No sprint,
-ready-to-build label, merge, application build or cloud resources.
+ready-to-build label, application build or cloud resources.
 
-The repository changes are published through PR #4. The earlier local-only review
+The repository changes are published on `main` through PR #4, merged on
+24 December 2026 at 13:53 UTC. The earlier local-only review
 record above is retained as history and superseded by the later founder approval.

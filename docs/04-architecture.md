@@ -1,11 +1,15 @@
-# Citadel Operations — company architecture
+# Citadel Operations — high-level design (HLD)
 
 Fictional company for training purposes. Revision S2-02, 24 December 2026.
 Status: approved logical planning baseline; deployment/implementation not authorised.
 Sources: company.md, 01-product.md, 02-user-flows.md, 03-requirements.md and
 architecture/architect-response-v2.md; controls in security/securing-architect-response-v2.md.
 
-## Whole-platform reference
+## Whole-platform logical architecture
+
+This HLD explains platform components and responsibilities. For the distinct
+logical data-flow diagram, see [DFD](architecture/data-flow-diagram.md). Neither
+view selects cloud hosting services or detailed deployment settings.
 
 Bedrock and separate customer databases/file storage are agreed. Other named
 components describe logical responsibilities, not selected hosting products.
@@ -99,10 +103,11 @@ keys, safe output, audit and recovery protections. These remain proposals and
 Open decisions where appropriate. No architecture decision is delegated to the
 Product Owner; that role records agreed requirement effects.
 
-The older docs/architecture.drawio is preserved as a legacy reference with known
-obsolete provider/separation labels. This numbered document is the current
-reviewable Mermaid proposal. It does not claim the old draw.io file or Confluence
-attachment has been changed. Exact deployment, regions, service identities,
+The [superseded draw.io architecture](superseded/architecture.drawio) is
+preserved unchanged as a historical reference with obsolete provider/separation
+labels. This document contains the current approved logical HLD; the standalone
+[DFD](architecture/data-flow-diagram.md) expresses the data movements separately.
+No change to the original Confluence attachment is claimed. Exact deployment, regions, service identities,
 network controls remain Open. Stack 1 (FastAPI/PostgreSQL/simple frontend/Compose)
 is selected; this does not approve any particular hosting service. The Mermaid architecture rendered successfully on GitHub and was inspected on
 24 December 2026. No full diagram-based threat model or passing implementation
@@ -110,7 +115,7 @@ test is claimed.
 
 ## Between-session data-model handover
 
-[05-data-model.md](05-data-model.md) proposes the logical tables/relationships for
+[05-data-model.md](05-data-model.md) records the approved logical tables/relationships for
 the already-approved requirements. Minimal shared identity/routing metadata is
 separated from the customer content model, instantiated independently in each
 customer database; file bytes remain in each customer's separate private store.

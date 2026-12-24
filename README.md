@@ -1,96 +1,74 @@
 # Citadel Operations
 
-Citadel Operations is a fictional dual-use geospatial intelligence company based in Belfast, Northern Ireland. Its mission is to combine satellite intelligence, drone operations and AI-driven analysis to support surveillance, operational decisions and critical infrastructure protection.
+Citadel Operations is a fictional Belfast-based geospatial intelligence company developing a secure platform for the defence and energy sectors.
 
-The planned Citadel Geospatial Intelligence Platform helps defence contractors and energy organisations monitor geographical areas, analyse satellite/drone information and prepare operational or intelligence reports. Its two fictional customers are **Sentinel Defence Systems** and **Northstar Oil & Gas**, whose information must remain strictly separated.
+The platform enables authorised analysts to review satellite and drone evidence, record findings and prepare source-linked intelligence reports. Sentinel Defence Systems and Northstar Oil & Gas are its fictional customers, each with a separate database and private file store.
 
-Platform roles are **Customer Analyst**, **Customer Administrator** and **Citadel Platform Administrator**. The reference design includes a public website and customer application with secure login, a separate admin portal, application and public partner APIs, a database, a private imagery/document store and an AI chatbot. AWS Bedrock is the agreed AI provider; implementation remains outstanding.
+**Project phase:** Requirements and approved logical design complete; implementation is pending. Session 1, Session 2 and the between-session homework are complete.
 
-Company facts follow the user-supplied Company Summary. Data categories, AI capabilities and priority risks remain proposals. This is a planning exercise; no live product, deployment or passing security test is claimed.
+## Platform scope
 
-## Session 1 workspace
+- Public website, secure sign-in and customer analyst workspace
+- Private evidence uploads, findings and source-linked reports
+- Customer user administration and a separate Citadel staff portal
+- Structured JSON security events
+- AWS Bedrock-assisted analysis with authorised source retrieval
+- Controlled partner API
 
-- [Confluence: Citadel Operations](https://citadeloperations42.atlassian.net/wiki/spaces/CIT)
-- [Session 1 epic — KAN-4](https://citadeloperations42.atlassian.net/browse/KAN-4)
-- [Session 2 epic — KAN-5](https://citadeloperations42.atlassian.net/browse/KAN-5): older title/description does not authorise application coding; current work is requirements and design.
-- [Company story](https://citadeloperations42.atlassian.net/wiki/spaces/CIT/pages/458754)
-- [Team roles](https://citadeloperations42.atlassian.net/wiki/spaces/CIT/pages/131217)
-- [Data inventory](https://citadeloperations42.atlassian.net/wiki/spaces/CIT/pages/557057)
-- [Architecture](https://citadeloperations42.atlassian.net/wiki/spaces/CIT/pages/589825)
-- [Security requirements](https://citadeloperations42.atlassian.net/wiki/spaces/CIT/pages/589842)
-- [Decisions log](https://citadeloperations42.atlassian.net/wiki/spaces/CIT/pages/491555)
-- [Incident runbook](https://citadeloperations42.atlassian.net/wiki/spaces/CIT/pages/622593)
+## Technology and security
 
-## Editable diagrams
+| Layer | Selected design |
+| --- | --- |
+| Application | Python / FastAPI |
+| User interface | Simple web front end |
+| Data | PostgreSQL, separate database per customer |
+| Files | Separate private file storage per customer |
+| AI | AWS Bedrock |
+| Local deployment | Docker Compose |
 
-Open these files in draw.io / diagrams.net:
+**Secure by Design:** enforce customer isolation, least privilege and trusted authorisation across the application, APIs, storage and AI retrieval. Use synthetic data only. Security acceptance checks are defined in the requirements; implementation and verification are pending.
 
-- [Organisation chart](docs/org-chart.drawio) — KAN-8. The user is the only security engineer; AI assistants support the product owner, UX, architecture/full-stack, data, AI engineering, QA and delivery roles.
-- [Architecture](docs/architecture.drawio) — KAN-11. This is a logical reference design with application, data and external AI trust boundaries. AWS Bedrock is the agreed AI provider; implementation remains outstanding.
+Cloud hosting services, region, identity provider, Bedrock model and the partner contract remain implementation decisions. Numerical cloud budget and outbound integration are deferred.
 
-The same editable diagrams and rendered previews are attached to their Confluence pages. They do not establish that the draw.io Confluence app has been installed or tested.
+## Architecture and diagrams
 
-## Working rules
+| Document | Purpose |
+| --- | --- |
+| [High-level design (HLD)](docs/04-architecture.md) | Platform components, integrations and logical trust boundaries |
+| [Data flow diagram (DFD)](docs/architecture/data-flow-diagram.md) | Data movement between actors, processes, customer stores and external services |
+| [Logical data model (ER diagrams)](docs/05-data-model.md) | Customer ownership, entities, relationships and sensitive fields |
+| [User flow diagrams](docs/02-user-flows.md) | Customer, staff and feature workflows |
+| [Organisation chart](docs/org-chart.drawio) | Company roles (editable in diagrams.net) |
 
-- Use fictional data only; never real customers, people or employer systems.
-- Never commit credentials, tokens, passwords or other secrets.
-- Repository is PUBLIC by founder decision on 24 December 2026, an explicit exception to the lesson’s private-repository instruction.
-- Start commit messages with the relevant Jira ticket key and link evidence from Jira.
-- Preserve undecided choices explicitly. Proposed risk appetite needs founder acceptance.
-- Session 1 contains no application code, deployment or passing security-test claims.
+See the [architecture index](docs/architecture/README.md) for diagram scope and preserved references.
 
-## Current Session 2 documents
+## Project documentation
 
-- [Shared company context](company.md)
-- [Product, roles and approved MVP scope](docs/01-product.md)
-- [Customer and staff flow drafts](docs/02-user-flows.md)
-- [Consolidated working requirements](docs/03-requirements.md)
-- [Proposed architecture](docs/04-architecture.md)
-- [Confirmed decisions and stack proposals](decisions.md)
-- [Nine-step status and remaining gates](docs/session-2-status.md)
-- [Jira proposals](docs/session-2-jira-proposals.md)
+| Document | Purpose |
+| --- | --- |
+| [Company context](company.md) | Mission, roles and agreed foundation |
+| [Product](docs/01-product.md) | Approved MVP scope and roles |
+| [Requirements](docs/03-requirements.md) | Functional, non-functional, data and security acceptance baseline |
+| [Decision log](decisions.md) | Confirmed decisions, rationale and open gates |
+| [Security reviews](docs/security/README.md) | Specialist reviews and planned safeguards |
+| [Requirements history](docs/requirements/README.md) | Prior versions and review evidence |
+| [Session 2 close-out](docs/session-2-status.md) | Delivery and verification records |
+| [Between-session homework](docs/pre-session-3-homework.md) | Feature coverage, logical model and tracker evidence |
 
-These are local reviewable planning drafts until approved and published. The
-founder has authorised the role skills and current documentation preparation;
-older README/diagram-only scope text is historical, not a ban on this approved
-work. No application implementation, deployment or passing security test is claimed.
-Original requirement v1/v2 and review history are retained. The older draw.io
-architecture is a legacy reference with known outdated labels; the numbered
-Mermaid document is the current proposal, not a claim that draw.io was updated.
+## Project tracking
 
-The tracked pre-commit hook is enabled locally and its synthetic blocked/clean
-commit checks passed. See the proof and status record for scope and limitations.
-Repository remains public by explicit founder exception to the lesson rule.
-The founder’s existing App register company-summary post is confirmed by the
-screenshot supplied on 24 December 2026: posted 9 November, with Charlie Banyard’s
-reply on 11 November. KAN-15 and Session 1 planning KAN-4 are Done. No duplicate
-post was sent by this agent.
+- [Jira — KAN project](https://citadeloperations42.atlassian.net/jira/software/projects/KAN/boards/2)
+- [Confluence — Citadel Operations](https://citadeloperations42.atlassian.net/wiki/spaces/CIT)
+- [Session 2 close-out and homework — PR #4](https://github.com/ApacheSBC/CitadelOperations42/pull/4)
+
+## Repository setup
+
+Install Gitleaks and enable the tracked pre-commit hook after cloning:
+
+```bash
+git config --local core.hooksPath .githooks
+```
+
+The hook checks staged changes for secrets. It is not a substitute for review or other security controls. See the [verification record](docs/security/secret-scanning-proof.json) and [repository working instructions](AGENTS.md).
 
 Based on the Cyber Agoge Project Build Room starter, adapted for Citadel Operations.
-
-## Session 2 close-out — 24 December 2026
-
-Founder-approved MVP includes the evidence-to-report workflow, login, private
-uploads, customer/staff administration, JSON security events, AWS Bedrock and
-partner API. Selected stack: FastAPI/PostgreSQL/simple web front end/Docker Compose.
-Budget and outbound integration were explicitly deferred. LP-01–15 learning grants/targets are approved; remaining deployment contracts
-stay gated. No implementation or release approval follows from these decisions.
-See docs/session-2-status.md and docs/session-2-jira-proposals.md.
-
-### Enable the tracked secret-scanning hook after cloning
-
-Install gitleaks, then run `git config --local core.hooksPath .githooks`.
-The hook blocks commits if gitleaks is unavailable. A synthetic blocked-commit
-and clean-commit test passed on 24 December 2026 using a temporary repository;
-see docs/security/secret-scanning-proof.json. No real credentials were used.
-Local Git hooks can be bypassed and do not provide an absolute no-secret guarantee.
-
-## Homework after Session 2 and before Session 3
-
-This is a separate stage, not unfinished Session 2 work. See
-[feature coverage and necessary corrections](docs/pre-session-3-homework.md),
-[expanded user flows](docs/02-user-flows.md) and
-[logical data model](docs/05-data-model.md). Existing requirements/Jira records are
-reused. The homework logical model/flows and reviewed tracker housekeeping were approved
-by the founder on 24 December 2026. No Session 3 STRIDE, application coding or
-cloud work is included.
