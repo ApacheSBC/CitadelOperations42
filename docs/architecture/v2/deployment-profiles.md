@@ -1,10 +1,11 @@
 # Deployment profiles and demo operation
 
-Version 2.0 | 24 December 2026 | Status: proposed configuration and estimates; nothing deployed.
+Version 2.1 | 24 December 2026 | Status: reviewed design, proposed configuration and estimates; nothing deployed.
 
 | Version | Change |
 | --- | --- |
 | 2.0 | Introduce one production design, on-demand demo, static showcase and local learning profile. ADR-02/05/08/11/14–16. |
+| 2.1 | Record Chief-approved separate production log archive, 30-day minimised demo audit survival, and open run-specific demo risk. ADR-14. |
 
 ![One architecture and deployment profiles](diagrams/deployment-profiles-v2.png)
 
@@ -17,14 +18,14 @@ All active protected functions must enforce equivalent security requirements and
 | Setting | Production (documented) | Demo (on demand) | Why demo differs / risk decision |
 | --- | --- | --- | --- |
 | Region | eu-west-2 | Same | No residency exception |
-| Accounts / log archive | Workload and separate log-archive account | One demo account; distinct archive role, protected bucket/key, no app write/delete privilege except event delivery | Lower account management burden. Account compromise/isolation is not identical; residual risk requires explicit founder acceptance before run. If unacceptable use separate log account for demo; never silently disable evidence protection. |
+| Accounts / log archive | Workload and separate log-archive account (confirmed) | One demo account; distinct archive role, protected bucket/key, no app write/delete privilege except event delivery | Lower account management burden. Account compromise/isolation is not identical; residual risk requires explicit founder acceptance before run. If unacceptable use separate log account for demo; never silently disable evidence protection. |
 | EKS cluster / API | One private API cluster, multiple AZ node group | Same EKS modules/private access; standard-supported version, smallest validated EC2 node capacity | Lower costs. Fewer replicas/nodes reduce availability; no change to identity, isolation or network policy. |
 | FastAPI / Keycloak pods | Proposed at least two replicas per required long-lived workload across AZs | One replica per required workload, sized after memory/load preflight | Reduced redundancy; demonstration outage risk pending review. Identical authorisation/MFA and policies. Same codebase, deployed role-specific units. |
 | RDS | Dedicated instance per customer + platform-only instance; propose Multi-AZ standby/encrypted backup | Same independent instances/DB roles, smaller single-AZ classes; not pooled | Reduced failure tolerance, possible data loss within agreed window. No customer separation weakening; review cost before run. |
 | VPC, ALB/WAF, TLS, IAM, secrets, KMS | Private workers and isolated data, restricted egress, private endpoints | Same restrictions, fewer AZ endpoint instances only if network availability acceptable | Cost and availability trade-off only. No public private-tier services. |
 | Queues, Lambda, S3 | Per-customer queues, roles, buckets; validated intake | Same per-customer protection, smaller provisioned capacity and fixture volumes | Lower throughput; same owner/scoped validation/DLQ. |
 | AI | Design included, enabled only after separate agreed build/evals/model/spend | Design shown; no live model now | Feature not implemented in either profile. When introduced, same direct regional guard/filter/authorisation policy, capped demo usage. No fake live AI. |
-| Audit and recoverability | Protected archive, backups, exact periods and RPO/RTO TBD | Same protected events and fail-closed behaviour; proposed synthetic reset/short-lived backups, retained minimised events outside workload run | Production recovery objective cannot be proven from demo. Archive retention/one-account residual risk to Chief. |
+| Audit and recoverability | Protected archive, backups, exact periods and RPO/RTO TBD | Same protected events and fail-closed behaviour; synthetic reset, retained minimised audit outside workload run for maximum 30 days (confirmed; no customer content) | Production recovery objective cannot be proven from demo. One-account residual risk requires Chief decision for each run; production retention remains open. |
 | Data/retention | Full designed lifecycle; real-data policy not approved; synthetic only for this project | Synthetic fixtures only, destroy customer workload/material at approved end; protect still-required audit | No real data. Local existing 30-day dataset, 30-day audit, 7-day backup limits unchanged. |
 | Limits and cost | Production targets/sizing to be approved; quotas, budget alerts | Lower quotas/capacity, fixed approved window, budget/preflight, no automatic AI retries | Smaller volume/higher failure chance, no weaker security checks. |
 | Operating mode | Designed, not deployed | Authorised per run; teardown verified | No uptime or production operation claim. |
@@ -74,7 +75,7 @@ Set AWS Budgets actual/forecast warnings at proposed 50%, 80%, 100% of a founder
 
 Planned command `make demo-destroy RUN_ID=<approved-run-id>` (not implemented). A later approved implementation will:
 1. Verify exact demo account, role, region, run ID and state key, refuse production/shared bootstrap states and require current run-specific explicit approval.
-2. Generate/present destroy plan and verify the authorised resource scope; run only the reviewed plan. Retain independent required audit/state/budget records, not workload data.
+2. Generate/present destroy plan and verify the authorised resource scope; run only the reviewed plan. Retain independent minimised audit for a maximum 30 days and required state/budget records, not workload data.
 3. Confirm cloud inventory and cost tags/resource IDs; check EKS/node/ENI, load balancer, NAT/IP, interface endpoint, RDS and snapshots, S3 object versions, DLQs, CloudWatch groups, ECR images, secrets/keys and backups. Flag any residual charge/hold with owner and expected removal. Never delete unrelated resources.
 4. Record teardown completion and later billing verification. If teardown fails, alert owner and manually remediate only with run approval. No automatic unapproved deletes.
 

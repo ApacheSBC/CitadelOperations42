@@ -1,6 +1,6 @@
 # Citadel Operations — decision log and stack rationale
 
-Revision S3-01 (24 December 2026). Change history: added Session 3 founder selections and ADR links; earlier decisions/candidate stacks retained as history.
+Revision S3-02 (24 December 2026). Change history: S3-02 records the confirmed audit and AI policy decisions; S3-01 added Session 3 founder selections and ADR links. Earlier decisions/candidate stacks retained as history.
 
 ## Session 3 confirmed decisions
 
@@ -143,3 +143,14 @@ Numerical cloud/AI budget and outbound integration purpose/destination/data are
 explicitly deferred. LP-01–15 local grants, limits and targets, MVP scope and the
 stated risk appetite are approved; remaining residual release risk acceptance is
 not implied.
+
+
+## 24 December 2026 — Session 3 security scope confirmations
+
+The founder approved Architecture v2 for production design and on-demand demo (PR 6), and confirmed ADR-09 and ADR-14 policy details:
+
+- Demo minimised audit evidence survives workload teardown for no more than 30 days; no customer content. Production retention is still open.
+- Separate production log-archive account. The demo's single-account compromise risk remains open and must be decided for an individually authorised run; no residual-risk acceptance now.
+- Future assistant: no stored conversations, reauthorised read-only lookup, fail closed when any mandatory security check is unavailable. No actual model call or chatbot implementation authorised.
+
+The [threat model](docs/security/2026-12-24_threat-model_v1.md) proposes additional controls and hand-backs; the founder alone approves security requirements and risks. Previous decisions remain recorded.

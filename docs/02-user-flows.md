@@ -1,7 +1,7 @@
 # Citadel Operations — core-feature user flows
 
-Fictional company for training purposes. Revision S3-01, 24 December 2026.
-Change history: neutral diagram palette, with existing flows preserved; all human users require MFA.
+Fictional company for training purposes. Revision S3-02, 24 December 2026.
+Change history: S3-01 neutral diagram palette; S3-02 clarifies existing all-user MFA and deferred chatbot implementation without changing approved workflow IDs.
 Status: approved planning baseline — core and LP-01–15 permissions; not implemented. Source: 01-product.md,
 Requirements v2 and the Architect/Security Engineer responses. These are design
 flows, not implemented screens. Every protected operation also requires trusted
@@ -13,7 +13,7 @@ customer and action checks; the diagram is not itself access control.
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%
 flowchart TD
   C0["Open customer application"] --> C1["Sign in"]
-  C1 --> C2{"Credentials valid?"}
+  C1 --> C2{"Password and MFA valid?"}
   C2 -->|"No"| C3["Show safe error; no customer data"]
   C3 -->|"Retry within limits"| C1
   C2 -->|"Yes"| C4{"Permitted customer and action?"}
@@ -26,7 +26,7 @@ flowchart TD
   C9 -->|"No"| C10["Safe rejection or failure; no processing access"]
   C10 -->|"Choose permitted source or retry"| C6
   C9 -->|"Yes"| C11
-  C11 --> C12{"AI included and requested?"}
+  C11 --> C12{"Future AI enabled and requested?"}
   C12 -->|"No"| C16["Prepare report with source revisions"]
   C12 -->|"Yes"| C13["Retrieve only authorised context; call Bedrock"]
   C13 --> C14{"Grounded answer available?"}
@@ -41,8 +41,7 @@ flowchart TD
   C20 --> C21["View report as human decision support"]
 ```
 
-Bedrock is now included in the founder-approved MVP; the analyst may choose whether
-to request assistance on a particular report. Historical observation timestamps
+Bedrock stays in the approved production design; the assistant is not part of immediate implementation. Once separately approved, an analyst may request assistance on a report. Historical observation timestamps
 must not be misrepresented as live/current feed freshness. Upload and report
 formats, action grants and limits follow approved LP-01–15.
 
@@ -56,7 +55,7 @@ an explicit product/permission decision rather than being invented for the lesso
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%
 flowchart TD
-  A0["Open separate admin portal"] --> A1["Authenticate with required strength"]
+  A0["Open separate admin portal"] --> A1["Authenticate with MFA"]
   A1 --> A2{"Permitted admin operation?"}
   A2 -->|"No"| A3["Deny; record JSON event"]
   A2 -->|"Yes"| A4["Inspect permitted membership or processing metadata"]
@@ -159,7 +158,7 @@ flowchart TD
   P8 --> P6
 ```
 
-### H5 — Read-only Bedrock assistance
+### H5 — Read-only Bedrock assistance (later design only)
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#f1f5f9","primaryTextColor":"#0f172a","primaryBorderColor":"#334155","lineColor":"#475569","edgeLabelBackground":"#ffffff","textColor":"#0f172a","background":"#ffffff","actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","attributeBackgroundColorOdd":"#f1f5f9","attributeBackgroundColorEven":"#ffffff"}}}%%

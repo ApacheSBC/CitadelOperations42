@@ -5,7 +5,7 @@ Designed for production, built by me, deployed on demand for demonstration is th
 
 ![Status: Design](https://img.shields.io/badge/status-design-475569) ![Region: AWS London](https://img.shields.io/badge/AWS-eu--west--2-475569) ![Platform: EKS design](https://img.shields.io/badge/platform-EKS%20design-475569) ![IaC: Terraform planned](https://img.shields.io/badge/IaC-Terraform%20planned-475569)
 
-Fictional company and customers; simulated data only. Document v2.0, 24 December 2026. Change history: replaces the logical-design overview with the proposed production design, deployment profiles and security flows; previous design records retained.
+Fictional company and customers; simulated data only. Document v2.1, 24 December 2026. Change history: v2.0 introduced the production design and deployment profiles; v2.1 links the drafted threat model and clarifies sequence-diagram label alignment. Existing design records retained.
 
 ## Contents
 
@@ -96,14 +96,14 @@ No streaming service or live-update feature: the approved inputs are historical 
 | AI safety (design only) | Server-selected customer filter, reauthorised read-only tools, both guardrails and output checks | SR-19–22 |
 | Delivery evidence | Review PRs, planned gates, scoped credentials, actual acceptance evidence | SR-16–17, SR-24 |
 
-These are designed controls, not passing implementation tests.
+These are designed controls, not passing implementation tests. [Threat model, proposed security requirements and test plan](docs/security/2026-12-24_threat-model_v1.md).
 
 ## Key flows
 
 ### Cross-customer request refused
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","labelBoxBkgColor":"#ffffff","labelTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","sequenceNumberColor":"#0f172a","background":"#ffffff"}}}%%
+%%{init: {"theme":"base","sequence":{"messageAlign":"left"},"themeVariables":{"actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","labelBoxBkgColor":"#ffffff","labelTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","sequenceNumberColor":"#0f172a","background":"#ffffff"}}}%%
 sequenceDiagram
     participant U as Sentinel analyst
     participant A as API
@@ -120,7 +120,7 @@ sequenceDiagram
 ### AI cross-customer question refused (design only)
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","labelBoxBkgColor":"#ffffff","labelTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","background":"#ffffff"}}}%%
+%%{init: {"theme":"base","sequence":{"messageAlign":"left"},"themeVariables":{"actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","labelBoxBkgColor":"#ffffff","labelTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","background":"#ffffff"}}}%%
 sequenceDiagram
     participant U as Sentinel analyst
     participant C as Chat service
@@ -136,7 +136,7 @@ sequenceDiagram
 ### Evidence to source-linked report
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","labelBoxBkgColor":"#ffffff","labelTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","background":"#ffffff"}}}%%
+%%{init: {"theme":"base","sequence":{"messageAlign":"left"},"themeVariables":{"actorBkg":"#f1f5f9","actorBorder":"#334155","actorTextColor":"#0f172a","signalColor":"#334155","signalTextColor":"#0f172a","labelBoxBkgColor":"#ffffff","labelTextColor":"#0f172a","noteBkgColor":"#ffffff","noteTextColor":"#0f172a","noteBorderColor":"#334155","background":"#ffffff"}}}%%
 sequenceDiagram
     participant U as Analyst
     participant A as Scoped API
@@ -193,8 +193,8 @@ Production and demo differ in approved capacity, resilience and account topology
 | --- | --- | --- |
 | Sessions 1–2 and homework | Requirements, logical design, reviewed PRs | Complete; [PR 4](https://github.com/ApacheSBC/CitadelOperations42/pull/4) |
 | Repository documentation | Reviewed repository revamp | Complete; [PR 5](https://github.com/ApacheSBC/CitadelOperations42/pull/5) |
-| Session 3 architecture | Production design and editable classified flows | In review |
-| Threat model | STRIDE, LINDDUN, AI/cloud frameworks, security tests | Next; review v2 first |
+| Session 3 architecture | Production design and editable classified flows | Design approved; [PR 6](https://github.com/ApacheSBC/CitadelOperations42/pull/6) |
+| Threat model | STRIDE, LINDDUN, AI/cloud frameworks, security tests | Draft complete; security review/sign-off pending |
 | Implementation and demonstration | Reviewed linked stories, tests, authorised on-demand deployment | Not started |
 
 ## Repository
@@ -220,7 +220,7 @@ Production and demo differ in approved capacity, resilience and account topology
 └── tests/security/
 ```
 
-[Company](company.md); [Product](docs/01-product.md); [User flows](docs/02-user-flows.md); [Decisions](decisions.md); [Security review records](docs/security/README.md); [Delivery record](docs/session-2-status.md).
+[Company](company.md); [Product](docs/01-product.md); [User flows](docs/02-user-flows.md); [Decisions](decisions.md); [Security review records](docs/security/README.md); [Session 2 delivery](docs/session-2-status.md); [Session 3 delivery](docs/session-3-status.md).
 
 Install Gitleaks and enable the tracked hook with `git config --local core.hooksPath .githooks` after cloning. A secret scan is not a penetration test.
 

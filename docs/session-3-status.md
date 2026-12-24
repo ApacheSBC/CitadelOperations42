@@ -1,0 +1,14 @@
+# Citadel Operations — Session 3 design and security review
+
+Version 1.0 | 24 December 2026 | Status: architecture design approved, threat model drafted; review and publication gates remain.
+Change history: consolidated close-out of Prompts 01–05. No application or cloud build.
+
+| Prompt | Deliverable | Status |
+| --- | --- | --- |
+| 01 Production design / deploy on demand | [Deployment profiles](architecture/v2/deployment-profiles.md), module contract, budget assumptions/tags, teardown and demo plan | Design delivered; estimates illustrative except published EKS fee, actual budget and run authorisation outstanding |
+| 02 Varied stack / chatbot / README | [ADRs](architecture/v2/decision-records.md), [HLD](architecture/v2/README.md), [README](../README.md) | EKS/Kubernetes, Keycloak MFA for all humans, dedicated RDS, London Bedrock design-only approved. No unjustified stream or second container platform. Actual AI model/region config gated |
+| 03 Presentation | README, active document palette and diagrams | 23 Mermaid blocks parsed and rendered locally; all 23 displayed in GitHub native renderer on PR 6 branch, no parse errors. Five README diagrams inspected in light mode; proposed fine alignment correction to sequence messages. Native dark mode unavailable to anonymous browser; native draw.io import/render not performed |
+| 04 Architecture v2 | [DFDs and editable drawings](architecture/v2/data-flow-diagrams.md), [entities](architecture/v2/data-entity-catalogue.md), [traceability](architecture/v2/traceability-and-handover.md) | Approved review, [PR 6](https://github.com/ApacheSBC/CitadelOperations42/pull/6) opened (33 files, commit 8313075743d254d015ac27f41f4cbed30ccd92ab). Seven XML-valid editable drawings and PNG previews checked locally; v1 retained and 75 requirements unchanged in number |
+| 05 Threat model | [Dated threat model](security/2026-12-24_threat-model_v1.md) | Draft complete: 37 threat IDs (10 retained, 27 new), STRIDE 88 DFD flows plus 25 runtime flows, 23 abuse cases, 24 existing and 22 proposed security requirements/tests, 16 new challenges, 12 open risks, 8 detections, five incident playbooks and seven proposed hand-backs. Chief sign-off and integration approval outstanding |
+
+KAN-16 through KAN-22 re-read: all seven To Do. Existing Confluence working framework and project records were reviewed. Align existing Jira and Confluence records after approval/publication of the security change set; no record updates made yet. No duplicate security tasks or release-ready labels created. Canonical requirement IDs retained; proposed SR-25–46 are not applied to canonical requirements until approval of the product-owner hand-back. No test run or penetration test claimed. No code, Terraform, deployment, model invocation or cloud deletion. Any actual demonstration remains subject to specific authorised plan, cost, risk, verification and teardown. No release risk has been accepted.
