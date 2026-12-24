@@ -15,7 +15,7 @@ and the founder's instructions; 24 December 2026. No application is implemented.
   Approved local grants are in LP-01–15; platform administration does not imply customer-content access.
 - Overall product: public website/login, customer application, separate admin
   portal, application API, private structured/unstructured data and upload handling;
-  proposed AI assistance and controlled partner API. An outbound integration has
+  approved MVP AI assistance and controlled partner API. An outbound integration has
   not been identified and must not be invented to fill a diagram.
 - Session baseline: the supplied nine-step Requirements and design checklist.
   Its numbering is separate from the earlier 19-part worked transcript.
@@ -23,13 +23,16 @@ and the founder's instructions; 24 December 2026. No application is implemented.
   lesson; use applicable OWASP LLM guidance for proposed chatbot capabilities.
   No certification or achieved verification level is claimed.
 - Security events: the lesson requires structured JSON. The new consolidated
-  draft includes NFR-17 for an explicit event schema/check.
+  baseline includes NFR-17 for an explicit event schema/check.
 - Phase: requirements/design planning. No application code without a linked,
   approved Jira story and attached security acceptance (ready-to-build gate).
 - Canonical working requirements: docs/03-requirements.md. Earlier v1/v2 remain
-  unchanged as historical product baselines. Detailed requirements/security sign-off remains pending; approved scope/stack decisions are recorded in decisions.md.
+  unchanged as historical product baselines. The consolidated planning baseline
+  and LP-01–15 are approved; implementation and release verification remain pending.
+  Approved scope/stack decisions are recorded in decisions.md.
 - Product/flows/architecture: docs/01-product.md, docs/02-user-flows.md,
-  docs/04-architecture.md. Stack proposals/confirmed decisions: decisions.md.
+  docs/04-architecture.md (HLD), docs/architecture/data-flow-diagram.md (DFD).
+  Confirmed decisions and stack rationale: decisions.md.
 - Sources: approved Confluence framework page 6062081, company story 458754,
   product overview 524289, decisions 491555, the saved v2 and specialist reviews.
 - Jira: KAN (Citadel Base). Confluence: CIT. Site:
@@ -40,9 +43,10 @@ and the founder's instructions; 24 December 2026. No application is implemented.
 - Confirmed 24 December 2026: evidence-to-report core; Bedrock and partner API included in MVP; FastAPI/PostgreSQL/simple frontend/Docker Compose.
 - Deferred by founder: numerical cloud budget and outbound integration.
 - Approved local permissions/targets: LP-01–15 in docs/03-requirements.md.
-- Open: identity/model/hosting/region,
-  identity/database/hosting products, formal risk appetite, AI/partner release scope
-  and outbound integration. Do not mark proposals agreed because they are written.
+- Open implementation decisions: identity provider, Bedrock model, cloud hosting
+  and region, physical database deployment and partner contract. Budget and
+  outbound integration are deferred. The MVP scope, local profile and risk
+  appetite are already approved; residual release risks still need acceptance.
 - Role sequence: Product Owner defines requirements; Architect explains how to
   build them and needed changes; Security Engineer specifies how to secure the
   design and needed changes. Product Owner records agreed specialist changes.

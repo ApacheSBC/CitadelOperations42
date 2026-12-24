@@ -1,4 +1,4 @@
-# Citadel Operations — product draft
+# Citadel Operations — product and MVP scope
 
 Fictional company for training purposes. Revision S2-02, 24 December 2026.
 Status: founder-approved MVP and LP-01–15 learning profile; implementation gates retained. Source: company.md, Requirements v2,

@@ -1,12 +1,22 @@
-# Citadel Operations — decisions and stack proposals
+# Citadel Operations — decision log and stack rationale
 
 Fictional company for training purposes. Updated 24 December 2026.
 Confirmed decisions are separate from recommendations; latest review first.
 
+## Current baseline — 24 December 2026
+
+Session 1, Session 2 and the between-session homework are complete. PR #4
+was merged into `main` on 24 December 2026 at 13:53 UTC (merge commit
+`a8950bd80946c58f0983388d259711a4b02b347a`). Earlier approval and
+publication records below describe their respective points in time, not the
+current PR status. This merge records the planning baseline, not implementation.
+
+
+
 ## 24 December 2026 — original App register post verified
 
 Founder-supplied screenshot confirms Aaron Doran’s Citadel Operations company
-summary was posted on 9 November and Charlie Banyard replied on 11 November.
+summary was posted on 9 November and received community feedback on 11 November.
 The earlier agent assumption that it was unposted was incorrect. KAN-15 and the
 Session 1 company-planning epic KAN-4 are Done. No new/duplicate post was sent.
 Existing security implementation/verification tickets remain open for later work.
@@ -71,7 +81,7 @@ Security Engineer how to secure/needed changes; founder retains sign-off.
 - Fictional/synthetic data only. Project site: citadeloperations42.atlassian.net,
   Jira KAN, Confluence CIT; repository ApacheSBC/CitadelOperations42.
 - Requirements v2 superseded v1; both originals remain unchanged. The new numbered
-  table is the current consolidated working draft, not signed-off implementation scope.
+  table is the approved consolidated planning baseline, not implementation sign-off.
 
 ## Stack comparison — Stack 1 selected on 24 December 2026
 
@@ -113,6 +123,10 @@ for an implemented Citadel stack. No feature or component is approved by citatio
 
 ## Pending founder decisions
 
-Exact grants; identity provider; region; numeric
-budget and service/recovery targets; formats/limits; outbound integration purpose/destination/data; formal risk appetite. Do not convert
-a proposed answer into an agreed decision without an explicit founder decision.
+Identity/session provider; hosting choices and region; physical database deployment;
+Bedrock model and settings; actual partner business/credential contract; and
+production-specific service/recovery and security contracts beyond LP-01–15.
+Numerical cloud/AI budget and outbound integration purpose/destination/data are
+explicitly deferred. LP-01–15 local grants, limits and targets, MVP scope and the
+stated risk appetite are approved; remaining residual release risk acceptance is
+not implied.
