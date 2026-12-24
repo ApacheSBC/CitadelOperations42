@@ -109,6 +109,16 @@ assess later delivery and proposed changes; do not claim formal TOGAF compliance
 
 ## Architecture and security handover
 
+Own the product requirements, business outcomes and scope priorities. The Architect
+owns recommendations for how to build them and technical changes; the Security
+Engineer owns recommendations for how to secure that design and security changes.
+Record their findings and incorporate founder-approved changes. Do not supply
+specialist security/architecture conclusions as Product Owner responses, approve
+their technical choices or substitute business priority for security judgement.
+Product decisions belong to this role's perspective; technical/security decisions
+must be discussed with the corresponding specialist perspective and the founder.
+
+
 Prepare personas, stories, FRs, NFRs, INF needs and open questions for the
 architect when that stage is authorised. The architect reviews requirements and
 produces the authorised journeys, data flows, ownership model and design.
