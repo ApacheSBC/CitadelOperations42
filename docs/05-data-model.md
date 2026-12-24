@@ -421,3 +421,9 @@ STRIDE on the architecture, then only separately authorised implementation.
 
 Mermaid syntax reference: https://mermaid.js.org/syntax/entityRelationshipDiagram.html
 (primary documentation consulted for ER keys, attributes and cardinality syntax).
+
+## Render verification — 24 December 2026
+
+All six ER panels rendered successfully on GitHub, with sensitive-field comments
+and evidence-link entities present and no Mermaid error. This is documentation
+verification only; the DM-01–08 application/model checks remain planned/not run.

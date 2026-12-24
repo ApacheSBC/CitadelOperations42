@@ -22,5 +22,13 @@
   "risk_appetite": "Approved: do not release with known cross-customer access paths, exposed credentials or untested privileged access; founder must confirm acceptable residual risks before release.",
   "pr": "https://github.com/ApacheSBC/CitadelOperations42/pull/4",
   "merged": false,
-  "app_register_post_sent": false
+  "app_register_post_sent": false,
+  "verified_total_security_story_links": 81,
+  "diagram_verification": {
+    "date": "2026-12-24",
+    "user_flow_diagrams_rendered": 10,
+    "data_model_panels_rendered": 6,
+    "github_render_errors": 0,
+    "application_security_tests_run": false
+  }
 }

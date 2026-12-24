@@ -220,7 +220,7 @@ flowchart TD
 
 ### Added-flow verification boundary
 
-New H1–H8 sources are checked separately; no rendering or application test is
-claimed before performed. The two original core/staff render checks above remain
-valid for their saved baseline. Feature/requirement/Jira coverage and needed tracker
+All ten flow diagrams, including H1–H8 and the two original core/staff flows,
+rendered successfully on GitHub on 24 December 2026 with no Mermaid error. This
+checks documentation rendering; no application/security test has been run. Feature/requirement/Jira coverage and needed tracker
 corrections are in [pre-session-3-homework.md](pre-session-3-homework.md).
